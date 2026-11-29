@@ -6,6 +6,7 @@ import type {
   FamilyEntry,
   Household,
   HouseholdId,
+  Note,
   Parent,
   ParentRole,
   PersonalLeave,
@@ -27,6 +28,7 @@ function withFreshIds(plan: Plan): Plan {
         id: `h${index}a${absenceIndex}`,
       })),
     })),
+    notes: plan.notes.map((note, index) => ({ ...note, id: `n${index}` })),
   }
 }
 
@@ -52,6 +54,7 @@ export function addEntry(plan: Plan, range: DayRange, isIdea = false): { plan: P
     note: '',
     carers: [],
     isIdea,
+    isDiscarded: false,
   }
   const next = withFreshIds({ ...plan, entries: [...plan.entries, entry] })
   return { plan: next, id: next.entries.at(-1)!.id }
@@ -66,6 +69,11 @@ export function updateEntry(plan: Plan, id: string, patch: Partial<Omit<FamilyEn
 
 export function removeEntry(plan: Plan, id: string): Plan {
   return withFreshIds({ ...plan, entries: plan.entries.filter((entry) => entry.id !== id) })
+}
+
+/** Fixed, open idea or discarded idea: the three states an entry moves between. */
+export function setEntryStatus(plan: Plan, id: string, status: 'fixed' | 'idea' | 'discarded') {
+  return updateEntry(plan, id, { isIdea: status !== 'fixed', isDiscarded: status === 'discarded' })
 }
 
 export function toggleCarer(plan: Plan, id: string, carer: Carer): Plan {
@@ -260,6 +268,21 @@ export function removeAbsence(plan: Plan, absenceId: string): Plan {
       absences: household.absences.filter((absence) => absence.id !== absenceId),
     })),
   })
+}
+
+export function addNote(plan: Plan, fields: Pick<Note, 'title' | 'text'>): Plan {
+  return withFreshIds({ ...plan, notes: [...plan.notes, { id: '', ...fields, done: false }] })
+}
+
+export function updateNote(plan: Plan, id: string, patch: Partial<Omit<Note, 'id'>>): Plan {
+  return {
+    ...plan,
+    notes: plan.notes.map((note) => (note.id === id ? { ...note, ...patch } : note)),
+  }
+}
+
+export function removeNote(plan: Plan, id: string): Plan {
+  return withFreshIds({ ...plan, notes: plan.notes.filter((note) => note.id !== id) })
 }
 
 /**

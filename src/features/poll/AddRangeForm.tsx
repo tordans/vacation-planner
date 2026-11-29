@@ -1,5 +1,6 @@
 import { useId, useState } from 'react'
 import { buttonClass, inputClass } from '@/components/ui/classes'
+import { DateRangeField } from '@/components/ui/DateRangeField'
 import { rangeProblem } from './poll-data'
 import { MAX_DAY, MAX_RANGES_PER_SECTION, MIN_DAY, type RangeInput } from './poll-schema'
 
@@ -30,7 +31,7 @@ export function AddRangeForm({ namePlaceholder, full, onAdd }: AddRangeFormProps
         setDraft(EMPTY)
       }}
     >
-      <div className="grid grid-cols-2 items-end gap-2 sm:grid-cols-[1fr_9.5rem_9.5rem_auto]">
+      <div className="grid grid-cols-2 items-end gap-2 sm:grid-cols-[1fr_16rem_auto]">
         <div className="col-span-2 sm:col-span-1">
           <label htmlFor={`${id}-name`} className="block text-xs font-medium text-zinc-600">
             Zeitraum
@@ -44,34 +45,16 @@ export function AddRangeForm({ namePlaceholder, full, onAdd }: AddRangeFormProps
             className={inputClass}
           />
         </div>
-        <div>
-          <label htmlFor={`${id}-start`} className="block text-xs font-medium text-zinc-600">
-            Von
-          </label>
-          <input
-            id={`${id}-start`}
-            type="date"
-            min={MIN_DAY}
-            max={MAX_DAY}
-            value={draft.start}
-            onChange={(event) => setDraft({ ...draft, start: event.target.value })}
-            className={inputClass}
-          />
-        </div>
-        <div>
-          <label htmlFor={`${id}-end`} className="block text-xs font-medium text-zinc-600">
-            Bis
-          </label>
-          <input
-            id={`${id}-end`}
-            type="date"
-            min={MIN_DAY}
-            max={MAX_DAY}
-            value={draft.end}
-            onChange={(event) => setDraft({ ...draft, end: event.target.value })}
-            className={inputClass}
-          />
-        </div>
+        <DateRangeField
+          label="Von – Bis"
+          labelClassName="text-xs font-medium text-zinc-600"
+          className="col-span-2 sm:col-span-1"
+          start={draft.start}
+          end={draft.end}
+          minValue={MIN_DAY}
+          maxValue={MAX_DAY}
+          onChange={(range) => setDraft({ ...draft, ...range })}
+        />
         <button type="submit" className={buttonClass} disabled={problem !== null}>
           Hinzufügen
         </button>

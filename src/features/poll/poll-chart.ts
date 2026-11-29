@@ -21,6 +21,18 @@ export type ChartLayout = {
   today: number | null
 }
 
+/**
+ * The range grown by the weekend days right before and after it: Mon–Fri becomes Sat–Sun.
+ * That is how long a trip can really be without taking more days off.
+ */
+export function withWeekends(range: { start: IsoDay; end: IsoDay }) {
+  let start = range.start
+  let end = range.end
+  while (isoWeekday(addDays(start, -1)) > 5) start = addDays(start, -1)
+  while (isoWeekday(addDays(end, 1)) > 5) end = addDays(end, 1)
+  return { start, end }
+}
+
 /** Week start (Monday) of a day. */
 function mondayOf(day: IsoDay) {
   return addDays(day, 1 - isoWeekday(day))

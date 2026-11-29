@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { computeChartLayout, frameOf } from '@/features/poll/poll-chart'
+import { computeChartLayout, frameOf, withWeekends } from '@/features/poll/poll-chart'
 import type { PollRow } from '@/features/poll/poll-data'
 
 function row(kind: PollRow['kind'], start: string, end: string): PollRow {
@@ -46,5 +46,29 @@ describe('chart layout', () => {
   it('labels months, and the first and each January with the year', () => {
     const layout = computeChartLayout([row('family', '2027-12-10', '2028-02-10')], '2027-01-01')!
     expect(layout.months.map((month) => month.label)).toEqual(['Dez 2027', 'Jan 2028', 'Feb'])
+  })
+})
+
+describe('withWeekends', () => {
+  it('adds the weekends right before and after', () => {
+    // Mon 2027-03-22 … Fri 2027-04-02
+    expect(withWeekends({ start: '2027-03-22', end: '2027-04-02' })).toEqual({
+      start: '2027-03-20',
+      end: '2027-04-04',
+    })
+  })
+
+  it('keeps ranges that do not touch a weekend', () => {
+    // Tue … Thu
+    const range = { start: '2027-03-23', end: '2027-03-25' }
+    expect(withWeekends(range)).toEqual(range)
+  })
+
+  it('grows a Saturday start only by the Sunday after', () => {
+    // Sat 2027-07-03 … Fri 2027-07-09
+    expect(withWeekends({ start: '2027-07-03', end: '2027-07-09' })).toEqual({
+      start: '2027-07-03',
+      end: '2027-07-11',
+    })
   })
 })

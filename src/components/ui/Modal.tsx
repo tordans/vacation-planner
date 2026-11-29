@@ -1,6 +1,7 @@
 import { Dialog, DialogBackdrop, DialogPanel, DialogTitle } from '@headlessui/react'
 import type { ReactNode } from 'react'
 import { cn } from '@/lib/cn'
+import { PortalHost } from './PortalHost'
 
 type ModalProps = {
   open: boolean
@@ -29,7 +30,7 @@ export function Modal({ open, onClose, title, children, size = 'md' }: ModalProp
             )}
           >
             <DialogTitle className="text-lg font-semibold tracking-tight">{title}</DialogTitle>
-            {children}
+            <PortalHost>{children}</PortalHost>
           </DialogPanel>
         </div>
       </div>

@@ -1,6 +1,7 @@
 import { TrashIcon } from '@heroicons/react/20/solid'
 import { useState } from 'react'
 import { inputClass } from '@/components/ui/classes'
+import { DateRangeField } from '@/components/ui/DateRangeField'
 import { rangeProblem } from './poll-data'
 import { MAX_DAY, MIN_DAY, type PollRange } from './poll-schema'
 
@@ -28,7 +29,7 @@ export function RangeRow({ range, onChange, onRemove }: RangeRowProps) {
         if (changed && problem === null) onChange(draft)
       }}
     >
-      <div className="grid grid-cols-2 items-center gap-2 sm:grid-cols-[1fr_9.5rem_9.5rem_auto]">
+      <div className="grid grid-cols-2 items-center gap-2 sm:grid-cols-[1fr_16rem_auto]">
         <input
           aria-label="Bezeichnung"
           maxLength={80}
@@ -36,23 +37,14 @@ export function RangeRow({ range, onChange, onRemove }: RangeRowProps) {
           onChange={(event) => setDraft({ ...draft, name: event.target.value })}
           className={`${inputClass} col-span-2 sm:col-span-1`}
         />
-        <input
-          type="date"
-          aria-label={`Von (${range.name})`}
-          min={MIN_DAY}
-          max={MAX_DAY}
-          value={draft.start}
-          onChange={(event) => setDraft({ ...draft, start: event.target.value })}
-          className={inputClass}
-        />
-        <input
-          type="date"
-          aria-label={`Bis (${range.name})`}
-          min={MIN_DAY}
-          max={MAX_DAY}
-          value={draft.end}
-          onChange={(event) => setDraft({ ...draft, end: event.target.value })}
-          className={inputClass}
+        <DateRangeField
+          aria-label={`Zeitraum (${range.name})`}
+          className="col-span-2 sm:col-span-1"
+          start={draft.start}
+          end={draft.end}
+          minValue={MIN_DAY}
+          maxValue={MAX_DAY}
+          onChange={(dates) => setDraft({ ...draft, ...dates })}
         />
         <button
           type="button"

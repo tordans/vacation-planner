@@ -10,6 +10,7 @@ export const CARER_STYLES: Record<Carer, { bar: string; soft: string; dot: strin
   mother: { bar: 'bg-fuchsia-600', soft: 'bg-fuchsia-100 text-fuchsia-900', dot: 'bg-fuchsia-600' },
   father: { bar: 'bg-indigo-600', soft: 'bg-indigo-100 text-indigo-900', dot: 'bg-indigo-600' },
   grandparents: { bar: 'bg-lime-700', soft: 'bg-lime-100 text-lime-900', dot: 'bg-lime-700' },
+  external: { bar: 'bg-orange-600', soft: 'bg-orange-100 text-orange-900', dot: 'bg-orange-600' },
 }
 
 export function stayTitle(stay: { kind: StayKind; place: string }) {

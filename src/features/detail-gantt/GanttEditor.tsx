@@ -1,5 +1,6 @@
 import { TrashIcon } from '@heroicons/react/20/solid'
 import { DateRangeDisplay } from '@/components/ui/DateDisplay'
+import { DateRangeField } from '@/components/ui/DateRangeField'
 import { DraftInput } from '@/components/ui/DraftInput'
 import type { Calendar } from '@/features/holidays/periods'
 import { rangeCost } from '@/features/plan/leave-account'
@@ -16,6 +17,7 @@ import {
   splitEntry,
   toggleCarer,
   updateAbsence,
+  setEntryStatus,
   updateEntry,
   updatePersonalLeave,
   type DayRange,
@@ -23,6 +25,7 @@ import {
 import {
   CARERS,
   carerLabel,
+  isParentRole,
   fixedEntries,
   parentLabel,
   type Absence,
@@ -35,7 +38,7 @@ import {
 import { CARER_STYLES, STAY_STYLES } from '@/features/plan/styles'
 import { useNow } from '@/hooks/use-now'
 import { cn } from '@/lib/cn'
-import { daysBetween, formatDayShort, isIsoDay, today } from '@/lib/dates'
+import { daysBetween, isIsoDay, today } from '@/lib/dates'
 
 const secondaryButtonClass =
   'rounded-md px-3 py-1.5 text-sm font-medium ring-1 ring-zinc-300 ring-inset hover:bg-zinc-50 focus-visible:outline-2 focus-visible:outline-sky-600 disabled:opacity-40'
@@ -81,7 +84,13 @@ export function GanttEditor({
       return (
         <ReadOnlyDetails
           key={entry.id}
-          title={entry.isIdea ? 'Idee für die Familie' : 'Zeitraum der Familie'}
+          title={
+            entry.isDiscarded
+              ? 'Verworfene Idee'
+              : entry.isIdea
+                ? 'Idee für die Familie'
+                : 'Zeitraum der Familie'
+          }
           range={entry}
           facts={[
             ['Art', STAY_STYLES[entry.kind].label],
@@ -220,7 +229,7 @@ function EntryEditor({ plan, calendar, entry, onCommit, onDeselect, onSelect }: 
 
   function copyAsIdea() {
     const added = addEntry(plan, entry, true)
-    const { id: _id, isIdea: _isIdea, ...fields } = entry
+    const { id: _id, isIdea: _isIdea, isDiscarded: _isDiscarded, ...fields } = entry
     onCommit(updateEntry(added.plan, added.id, fields))
     onSelect({ type: 'family', id: added.id })
   }
@@ -238,7 +247,13 @@ function EntryEditor({ plan, calendar, entry, onCommit, onDeselect, onSelect }: 
   return (
     <section className="space-y-4 rounded-lg bg-white p-4 shadow-xs ring-1 ring-zinc-200">
       <EditorHeader
-        title={entry.isIdea ? 'Idee für die Familie' : 'Zeitraum der Familie'}
+        title={
+          entry.isDiscarded
+            ? 'Verworfene Idee'
+            : entry.isIdea
+              ? 'Idee für die Familie'
+              : 'Zeitraum der Familie'
+        }
         range={entry}
         length={length}
         onDeselect={onDeselect}
@@ -289,7 +304,7 @@ function EntryEditor({ plan, calendar, entry, onCommit, onDeselect, onSelect }: 
                 onClick={() => onCommit(toggleCarer(plan, entry.id, carer))}
               >
                 {carerLabel(plan, carer)}
-                {carer !== 'grandparents' && (
+                {isParentRole(carer) && (
                   <span
                     className={cn('ml-1.5 text-xs', active ? 'text-white/80' : 'text-zinc-400')}
                   >
@@ -300,7 +315,13 @@ function EntryEditor({ plan, calendar, entry, onCommit, onDeselect, onSelect }: 
             )
           })}
         </div>
-        {entry.isIdea && (
+        {entry.isDiscarded && (
+          <p className="mt-2 text-xs text-zinc-600">
+            Verworfen: Die Idee bleibt grau zur Erinnerung stehen und zählt nirgends mit, auch nicht
+            in Abstimmungen.
+          </p>
+        )}
+        {entry.isIdea && !entry.isDiscarded && (
           <p className="mt-2 text-xs text-zinc-600">
             Eine Idee kostet noch keine Urlaubstage und zählt nicht als Betreuung. Die Zahlen
             zeigen, was sie kosten würde.
@@ -314,20 +335,37 @@ function EntryEditor({ plan, calendar, entry, onCommit, onDeselect, onSelect }: 
       </div>
 
       <div className="flex flex-wrap items-center gap-2">
-        {entry.isIdea ? (
+        {entry.isDiscarded ? (
           <button
             type="button"
-            disabled={clashesWithFixed}
-            className="rounded-md bg-zinc-900 px-3 py-1.5 text-sm font-semibold text-white hover:bg-zinc-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-600 disabled:opacity-40"
-            onClick={() => onCommit(updateEntry(plan, entry.id, { isIdea: false }))}
+            className={secondaryButtonClass}
+            onClick={() => onCommit(setEntryStatus(plan, entry.id, 'idea'))}
           >
-            Fest einplanen
+            Wieder aufnehmen
           </button>
+        ) : entry.isIdea ? (
+          <>
+            <button
+              type="button"
+              disabled={clashesWithFixed}
+              className="rounded-md bg-zinc-900 px-3 py-1.5 text-sm font-semibold text-white hover:bg-zinc-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-600 disabled:opacity-40"
+              onClick={() => onCommit(setEntryStatus(plan, entry.id, 'fixed'))}
+            >
+              Fest einplanen
+            </button>
+            <button
+              type="button"
+              className={secondaryButtonClass}
+              onClick={() => onCommit(setEntryStatus(plan, entry.id, 'discarded'))}
+            >
+              Verwerfen
+            </button>
+          </>
         ) : (
           <button
             type="button"
             className={secondaryButtonClass}
-            onClick={() => onCommit(updateEntry(plan, entry.id, { isIdea: true }))}
+            onClick={() => onCommit(setEntryStatus(plan, entry.id, 'idea'))}
           >
             Zur Idee machen
           </button>
@@ -349,7 +387,7 @@ function EntryEditor({ plan, calendar, entry, onCommit, onDeselect, onSelect }: 
             onCommit(removeEntry(plan, entry.id))
           }}
         />
-        {entry.isIdea && clashesWithFixed && (
+        {entry.isIdea && !entry.isDiscarded && clashesWithFixed && (
           <p className="w-full text-xs text-zinc-600">
             Überschneidet sich mit einem festen Zeitraum. Verschiebe die Idee oder den festen
             Zeitraum, um sie fest einzuplanen.
@@ -526,35 +564,16 @@ type DateFieldsProps = {
 }
 
 function DateFields({ range, window, onChange }: DateFieldsProps) {
-  const inputClass =
-    'mt-1 block w-full rounded-md border-zinc-300 text-sm shadow-xs focus:border-sky-600 focus:ring-sky-600'
   return (
-    <>
-      <label className="block text-sm font-medium">
-        Von
-        <input
-          type="date"
-          className={inputClass}
-          value={range.start}
-          min={window.start}
-          max={range.end}
-          title={formatDayShort(range.start)}
-          onChange={(event) => onChange({ start: event.target.value, end: range.end })}
-        />
-      </label>
-      <label className="block text-sm font-medium">
-        Bis
-        <input
-          type="date"
-          className={inputClass}
-          value={range.end}
-          min={range.start}
-          max={window.end}
-          title={formatDayShort(range.end)}
-          onChange={(event) => onChange({ start: range.start, end: event.target.value })}
-        />
-      </label>
-    </>
+    <DateRangeField
+      label="Zeitraum"
+      className="sm:col-span-2"
+      start={range.start}
+      end={range.end}
+      minValue={window.start}
+      maxValue={window.end}
+      onChange={onChange}
+    />
   )
 }
 

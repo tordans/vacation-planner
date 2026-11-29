@@ -1,5 +1,6 @@
 import os from 'node:os'
 import path from 'node:path'
+import optimizeLocales from '@react-aria/optimize-locales-plugin'
 import tailwindcss from '@tailwindcss/vite'
 import viteReact from '@vitejs/plugin-react'
 import browserslistToEsbuild from 'browserslist-to-esbuild'
@@ -24,7 +25,12 @@ const apiProxy = { '/api': 'http://localhost:8787' }
 
 export default defineConfig({
   base: '/',
-  plugins: [viteReact({ compiler: true }), tailwindcss()],
+  plugins: [
+    viteReact({ compiler: true }),
+    tailwindcss(),
+    // React Aria ships strings for 30+ languages; the app only speaks German.
+    { ...optimizeLocales.vite({ locales: ['de-DE'] }), enforce: 'pre' },
+  ],
   resolve: {
     alias: {
       '@': path.resolve(import.meta.dirname, 'src'),

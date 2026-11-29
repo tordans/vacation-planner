@@ -46,9 +46,16 @@ export function toWire(plan: Plan): WirePlan {
     e: plan.entries.map((entry): WirePlan['e'][number] => {
       const kind = entry.kind === 'away' ? 1 : 0
       const mask = carersToMask(entry.carers)
-      return entry.isIdea
-        ? [entry.start, entry.end, kind, mask, entry.place, entry.note, 1]
-        : [entry.start, entry.end, kind, mask, entry.place, entry.note]
+      if (!entry.isIdea) return [entry.start, entry.end, kind, mask, entry.place, entry.note]
+      return [
+        entry.start,
+        entry.end,
+        kind,
+        mask,
+        entry.place,
+        entry.note,
+        entry.isDiscarded ? 2 : 1,
+      ]
     }),
     x: plan.personalLeave.map((leave) => [
       leave.parent === 'mother' ? 0 : 1,
@@ -91,6 +98,9 @@ export function toWire(plan: Plan): WirePlan {
           ),
         }
       : {}),
+    ...(plan.notes.length > 0
+      ? { t: plan.notes.map((note) => [note.title, note.text, note.done ? 1 : 0] as const) }
+      : {}),
   }
 }
 
@@ -111,7 +121,8 @@ function fromWire(wire: WirePlan): Plan {
         carers: maskToCarers(mask),
         place,
         note,
-        isIdea: idea === 1,
+        isIdea: idea !== undefined,
+        isDiscarded: idea === 2,
       })),
     personalLeave: wire.x
       .filter(([, start, end]) => start <= end)
@@ -147,6 +158,12 @@ function fromWire(wire: WirePlan): Plan {
           place,
           note,
         })),
+    })),
+    notes: (wire.t ?? []).map(([title, text, done], index) => ({
+      id: `n${index}`,
+      title,
+      text,
+      done: done === 1,
     })),
   }
 }

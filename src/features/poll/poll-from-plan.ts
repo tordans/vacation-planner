@@ -1,6 +1,6 @@
 import type { Period } from '@/features/holidays/periods'
 import { touchesYear } from '@/features/plan/plan-actions'
-import type { FamilyEntry, Plan } from '@/features/plan/plan-schema'
+import { openIdeas, type FamilyEntry, type Plan } from '@/features/plan/plan-schema'
 import { addFamily, addHolidays, addRange, isChancen } from './poll-data'
 import { CHANCEN_SECTION, MAX_FAMILY_NAME_LENGTH, MAX_TITLE_LENGTH, type Poll } from './poll-schema'
 
@@ -15,9 +15,9 @@ export function defaultFamilyName(plan: Plan) {
   return names.length > 0 ? names.join(' & ') : FALLBACK_FAMILY_NAME
 }
 
-/** Ideas that touch the year, the candidates for Chancen. */
+/** Open ideas that touch the year, the candidates for Chancen. Discarded ones stay out. */
 export function ideasOfYear(plan: Plan, year: number): FamilyEntry[] {
-  return plan.entries.filter((entry) => entry.isIdea && touchesYear(entry, year))
+  return openIdeas(plan).filter((entry) => touchesYear(entry, year))
 }
 
 type PollFromPlanOptions = {

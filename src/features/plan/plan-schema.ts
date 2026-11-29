@@ -4,7 +4,8 @@ import { isIsoDay, type IsoDay } from '@/lib/dates'
 export const PARENT_ROLES = ['mother', 'father'] as const
 export type ParentRole = (typeof PARENT_ROLES)[number]
 
-export const CARERS = ['mother', 'father', 'grandparents'] as const
+/** Order is the bit order of the wire mask: append new carers at the end. */
+export const CARERS = ['mother', 'father', 'grandparents', 'external'] as const
 export type Carer = (typeof CARERS)[number]
 
 export type StayKind = 'away' | 'home'
@@ -36,6 +37,8 @@ export type FamilyEntry = {
    * cover no care and are not shown in the carers' rows until they are made fixed.
    */
   isIdea: boolean
+  /** A dropped idea: kept greyed out for the record, counts nowhere. Only set on ideas. */
+  isDiscarded: boolean
 }
 
 /** Leave one parent takes on their own, unrelated to child care. */
@@ -93,6 +96,16 @@ export type Household = {
 
 export type HouseholdId = `h${number}`
 
+/** A small to-do or reminder next to the plan, e.g. "Ferienbetreuung anmelden bis 1. März". */
+export type Note = {
+  /** `n0`, positional like all ids */
+  id: string
+  title: string
+  /** Markdown links and bare URLs become links; everything else stays plain text. */
+  text: string
+  done: boolean
+}
+
 export type Plan = {
   federalState: string
   parents: Record<ParentRole, Parent>
@@ -101,6 +114,7 @@ export type Plan = {
   customDays: CustomDay[]
   adjustments: CalendarAdjustment[]
   households: Household[]
+  notes: Note[]
 }
 
 export const PARENT_LABELS: Record<ParentRole, string> = {
@@ -112,14 +126,20 @@ const CARER_LABELS: Record<Carer, string> = {
   mother: 'Mutter',
   father: 'Vater',
   grandparents: 'Großeltern',
+  external: 'Ferienbetreuung',
 }
 
 export function parentLabel(plan: Plan, role: ParentRole) {
   return plan.parents[role].name.trim() || PARENT_LABELS[role]
 }
 
+/** Parents take leave for care; grandparents and the holiday care do not. */
+export function isParentRole(carer: Carer): carer is ParentRole {
+  return carer === 'mother' || carer === 'father'
+}
+
 export function carerLabel(plan: Plan, carer: Carer) {
-  return carer === 'grandparents' ? CARER_LABELS.grandparents : parentLabel(plan, carer)
+  return isParentRole(carer) ? parentLabel(plan, carer) : CARER_LABELS[carer]
 }
 
 export function leaveBudget(parent: Parent, year: number) {
@@ -139,6 +159,7 @@ export function emptyPlan(): Plan {
     customDays: [],
     adjustments: [],
     households: [],
+    notes: [],
   }
 }
 
@@ -159,17 +180,20 @@ export const wirePlanSchema = z.object({
   v: z.literal(1),
   s: z.string(),
   p: z.tuple([wireParentSchema, wireParentSchema]),
-  /** [start, end, kind (0 home, 1 away), carer bitmask, place, note, idea?] */
+  /**
+   * [start, end, kind (0 home, 1 away), carer bitmask, place, note, idea?]
+   * Carer bits follow `CARERS`: 1 mother, 2 father, 4 grandparents, 8 holiday care (Ferienbetreuung).
+   */
   e: z.array(
     z.tuple([
       isoDaySchema,
       isoDaySchema,
       kindSchema,
-      z.number().int().min(0).max(7),
+      z.number().int().min(0).max(15),
       z.string(),
       z.string(),
-      /** 1 = idea; left out for fixed entries, so older links stay valid */
-      z.literal(1).optional(),
+      /** 1 = idea, 2 = discarded idea; left out for fixed entries, so older links stay valid */
+      z.union([z.literal(1), z.literal(2)]).optional(),
     ]),
   ),
   /** [parent (0 mother, 1 father), start, end, kind, place, note] */
@@ -212,9 +236,16 @@ export const wirePlanSchema = z.object({
       ]),
     )
     .optional(),
+  /** Notes: [title, text, done (0/1)]. Left out when empty. */
+  t: z.array(z.tuple([z.string(), z.string(), kindSchema])).optional(),
 })
 
 export type WirePlan = z.infer<typeof wirePlanSchema>
+
+/** Ideas still in play: not fixed, not discarded. */
+export function openIdeas(plan: Plan) {
+  return plan.entries.filter((entry) => entry.isIdea && !entry.isDiscarded)
+}
 
 /** Entries that are decided. Only these cost leave, cover care and block each other. */
 export function fixedEntries(plan: Plan) {

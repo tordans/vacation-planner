@@ -37,7 +37,9 @@ import {
   type DayRange,
 } from '@/features/plan/plan-actions'
 import {
+  CARERS,
   carerLabel,
+  isParentRole,
   PARENT_ROLES,
   parentLabel,
   fixedEntries,
@@ -153,6 +155,12 @@ const labelClass = 'flex h-11 items-center border-t border-zinc-200 px-3 text-xs
 const ideaRowClass = 'relative h-9 border-t border-dashed border-zinc-200'
 const ideaLabelClass =
   'flex h-9 items-center border-t border-dashed border-zinc-200 px-3 text-xs font-medium'
+/** Carers who need no leave; each gets its own row under the parents. */
+const OTHER_CARERS = CARERS.filter((carer) => !isParentRole(carer))
+
+const DISCARDED_IDEA_STYLE =
+  'bg-zinc-100 text-zinc-400 shadow-none outline-1 -outline-offset-1 outline-zinc-300 outline-dashed'
+
 const IDEA_STYLES: Record<FamilyEntry['kind'], string> = {
   away: 'bg-sky-50 text-sky-900 shadow-none outline-2 -outline-offset-2 outline-sky-600 outline-dashed',
   home: 'bg-emerald-50 text-emerald-900 shadow-none outline-2 -outline-offset-2 outline-emerald-600 outline-dashed',
@@ -460,7 +468,7 @@ export function DetailGantt({
         </div>
       </div>
 
-      <div className="grid grid-cols-[7.5rem_minmax(0,1fr)] overflow-hidden rounded-lg bg-white shadow-xs ring-1 ring-zinc-200">
+      <div className="grid grid-cols-[8.5rem_minmax(0,1fr)] overflow-hidden rounded-lg bg-white shadow-xs ring-1 ring-zinc-200">
         <div className="border-r border-zinc-200 bg-zinc-50">
           <div className="h-13" />
           <div className={cn(labelClass, 'text-zinc-600')}>Ferien</div>
@@ -478,10 +486,12 @@ export function DetailGantt({
               <span className="truncate">{parentLabel(plan, role)}</span>
             </div>
           ))}
-          <div className={cn(labelClass, 'gap-2')}>
-            <span className={cn('size-2 shrink-0 rounded-full', CARER_STYLES.grandparents.dot)} />
-            Großeltern
-          </div>
+          {OTHER_CARERS.map((carer) => (
+            <div key={carer} className={cn(labelClass, 'gap-2')}>
+              <span className={cn('size-2 shrink-0 rounded-full', CARER_STYLES[carer].dot)} />
+              <span className="truncate">{carerLabel(plan, carer)}</span>
+            </div>
+          ))}
           {showOthers && plan.households.length > 0 && (
             <>
               <div className="flex h-7 items-center border-t border-zinc-200 px-3 text-[0.625rem] font-semibold tracking-wide text-zinc-500 uppercase">
@@ -697,14 +707,15 @@ export function DetailGantt({
                     <GanttBar
                       key={entry.id}
                       box={box}
-                      className={IDEA_STYLES[entry.kind]}
+                      className={entry.isDiscarded ? DISCARDED_IDEA_STYLE : IDEA_STYLES[entry.kind]}
                       isSelected={selection?.type === 'family' && selection.id === entry.id}
-                      ariaLabel={`Idee: ${stayTitle(entry)}, ${formatDayRange(period.start, period.end)}`}
+                      ariaLabel={`${entry.isDiscarded ? 'Verworfene Idee' : 'Idee'}: ${stayTitle(entry)}, ${formatDayRange(period.start, period.end)}`}
                       label={stayTitle(entry)}
                       tooltip={
                         <>
                           <span className="block">
-                            Idee: {stayTitle(entry)} · {plural(length, 'Tag', 'Tage')}
+                            {entry.isDiscarded ? 'Verworfene Idee' : 'Idee'}: {stayTitle(entry)} ·{' '}
+                            {plural(length, 'Tag', 'Tage')}
                           </span>
                           <span className="block font-normal text-zinc-300">
                             {formatDayRange(period.start, period.end)}
@@ -801,21 +812,23 @@ export function DetailGantt({
               </div>
             ))}
 
-            {/* Grandparents */}
-            <div className={rowClass}>
-              {fixed.map((entry) => (
-                <CarerSlot
-                  key={entry.id}
-                  box={boxFor(scale, shown('family', entry.id, entry))}
-                  isActive={entry.carers.includes('grandparents')}
-                  activeClass={CARER_STYLES.grandparents.bar}
-                  name="Großeltern"
-                  detail="kein Urlaub nötig"
-                  readOnly={readOnly}
-                  onToggle={() => onCommit(toggleCarer(plan, entry.id, 'grandparents'))}
-                />
-              ))}
-            </div>
+            {/* Grandparents and holiday care: care without leave */}
+            {OTHER_CARERS.map((carer) => (
+              <div key={carer} className={rowClass}>
+                {fixed.map((entry) => (
+                  <CarerSlot
+                    key={entry.id}
+                    box={boxFor(scale, shown('family', entry.id, entry))}
+                    isActive={entry.carers.includes(carer)}
+                    activeClass={CARER_STYLES[carer].bar}
+                    name={carerLabel(plan, carer)}
+                    detail="kein Urlaub nötig"
+                    readOnly={readOnly}
+                    onToggle={() => onCommit(toggleCarer(plan, entry.id, carer))}
+                  />
+                ))}
+              </div>
+            ))}
 
             {/* Other households: information only, never needs care or leave */}
             {showOthers && plan.households.length > 0 && (

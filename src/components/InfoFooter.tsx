@@ -96,8 +96,8 @@ export function InfoFooter() {
               <strong className="font-semibold text-zinc-900">Auf dem Server:</strong> der Plan,
               also Bundesland, Namen (falls du sie einträgst), Arbeitstage und Urlaubstage der
               Eltern, alle Zeiträume mit Ort, Notiz und Betreuung, Anpassungen an Ferien und
-              Feiertagen sowie andere Haushalte mit ihren Abwesenheiten. Er liegt auf unserem
-              Webspace bei all-inkl.com in Deutschland,{' '}
+              Feiertagen, andere Haushalte mit ihren Abwesenheiten und die Notizen. Er liegt auf
+              unserem Webspace bei all-inkl.com in Deutschland,{' '}
               <strong className="font-semibold text-zinc-900">unverschlüsselt</strong> in einer
               Datenbank. Lesen können ihn alle mit einem Link, der Betreiber und der Hoster. Von den
               Links speichert der Server nur einen Fingerabdruck (SHA-256), nicht den Link selbst.
@@ -195,6 +195,11 @@ export function InfoFooter() {
               Ideen kosten keine Urlaubstage und zählen nicht als Betreuung; der Editor zeigt aber,
               was sie kosten würden. Mit „Fest einplanen“ wird eine Idee zu einem festen Zeitraum,
               sobald sie sich mit keinem anderen festen Zeitraum überschneidet.
+            </p>
+            <p>
+              Mit „Verwerfen“ bleibt eine Idee grau stehen, damit ihr noch wisst, was ihr schon
+              bedacht habt. Sie erscheint dann nicht mehr im Kalender und nicht in Abstimmungen; mit
+              „Wieder aufnehmen“ wird sie wieder eine Idee.
             </p>
           </Topic>
 

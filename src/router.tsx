@@ -58,6 +58,8 @@ export const router = createRouter({
   routeTree,
   basepath: import.meta.env.BASE_URL,
   trailingSlash: 'never',
+  // Back and forward return to where the page was; see `useView` for the detail view.
+  scrollRestoration: true,
   parseSearch: routerSearch.parse,
   stringifySearch: routerSearch.stringify,
 })
@@ -65,5 +67,11 @@ export const router = createRouter({
 declare module '@tanstack/react-router' {
   interface Register {
     router: typeof router
+  }
+  interface HistoryState {
+    /** History steps since the year overview; set while a detail view is open. */
+    detailDepth?: number
+    /** The poll was started from the planner, so "Zum Urlaubsplaner" can go back to it. */
+    fromPlanner?: boolean
   }
 }

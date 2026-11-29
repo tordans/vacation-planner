@@ -197,7 +197,7 @@ function DayCell({
     (candidate) => candidate.start <= day && candidate.end >= day,
   )
   const entry = covering.find((candidate) => !candidate.isIdea)
-  const ideas = covering.filter((candidate) => candidate.isIdea)
+  const ideas = covering.filter((candidate) => candidate.isIdea && !candidate.isDiscarded)
   const leaves = plan.personalLeave.filter(
     (candidate) => candidate.start <= day && candidate.end >= day,
   )

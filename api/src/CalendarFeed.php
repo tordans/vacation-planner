@@ -15,7 +15,7 @@ final class CalendarFeed
     /** Short prefix of every event title, so it is clear where the event comes from. */
     public const PREFIX = 'Urlaubsplan: ';
 
-    private const CARERS = ['mother', 'father', 'grandparents'];
+    private const CARERS = ['mother', 'father', 'grandparents', 'external'];
 
     /**
      * @param mixed $data the stored plan (decoded JSON, assoc arrays) or null before the first save
@@ -82,12 +82,13 @@ final class CalendarFeed
             $name = $plan['p'][$index]['n'] ?? '';
             $parents[] = is_string($name) && trim($name) !== '' ? trim($name) : $fallback;
         }
-        $carerNames = [$parents[0], $parents[1], 'Großeltern'];
+        $carerNames = [$parents[0], $parents[1], 'Großeltern', 'Ferienbetreuung'];
 
         $events = [];
         foreach (self::items($plan, 'e') as $item) {
             [$start, $end, $kind, $mask, $place, $note, $idea] = array_pad($item, 7, null);
-            if ($idea === 1 || !self::range($start, $end)) {
+            // 1 = idea, 2 = discarded idea: only fixed entries go into the calendar.
+            if ($idea !== null || !self::range($start, $end)) {
                 continue;
             }
             $place = self::str($place);

@@ -39,16 +39,20 @@ export function PlanList({ plan, year, calendar, today, onOpen }: PlanListProps)
       {rows.map((row) => {
         const { item } = row
         const length = daysBetween(item.start, item.end) + 1
+        const isDiscarded = row.type === 'family' && row.item.isDiscarded
         const onLeave =
           row.type === 'family'
-            ? PARENT_ROLES.filter((role) => row.item.carers.includes(role))
+            ? isDiscarded
+              ? []
+              : PARENT_ROLES.filter((role) => row.item.carers.includes(role))
             : [row.item.parent]
         return (
           <li
             key={item.id}
             className={cn(
               'grid items-center gap-x-4 gap-y-1 px-4 py-3 text-sm sm:grid-cols-[11rem_minmax(0,1fr)_auto]',
-              item.end < today &&
+              isDiscarded && 'text-zinc-400',
+              (item.end < today || isDiscarded) &&
                 'opacity-50 transition duration-150 hover:opacity-100 focus-within:opacity-100 motion-reduce:transition-none print:opacity-100',
             )}
           >
@@ -70,7 +74,7 @@ export function PlanList({ plan, year, calendar, today, onOpen }: PlanListProps)
               </span>
               {row.type === 'family' && row.item.isIdea && (
                 <span className="ring-dashed rounded-full px-2 py-0.5 text-xs font-medium text-zinc-600 ring-1 ring-zinc-400">
-                  Idee
+                  {isDiscarded ? 'Verworfene Idee' : 'Idee'}
                 </span>
               )}
               {row.type === 'family' ? (

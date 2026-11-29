@@ -62,7 +62,12 @@ function StartPollForm({
           schoolHolidays: withHolidays ? schoolHolidays : null,
           withIdeas: withIdeas && ideaCount > 0,
         })
-        void navigate({ to: '/abstimmung/$name', params: { name: slug }, hash: pollToHash(poll) })
+        void navigate({
+          to: '/abstimmung/$name',
+          params: { name: slug },
+          hash: pollToHash(poll),
+          state: { fromPlanner: true },
+        })
       }}
     >
       <p className="text-sm/6 text-zinc-700">

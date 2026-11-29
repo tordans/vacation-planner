@@ -37,7 +37,8 @@ export function PollPage() {
     const next = update(latest)
     if (next === latest) return false
     setStatus('changed')
-    void navigate({ hash: pollToHash(next), replace: true, resetScroll: false })
+    // `state: true` keeps `fromPlanner`, so the way back still restores the planner.
+    void navigate({ hash: pollToHash(next), replace: true, resetScroll: false, state: true })
     return true
   }
 

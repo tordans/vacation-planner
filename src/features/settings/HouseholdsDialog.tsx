@@ -1,7 +1,9 @@
 import { Dialog, DialogBackdrop, DialogPanel, DialogTitle } from '@headlessui/react'
 import { PlusIcon, TrashIcon } from '@heroicons/react/20/solid'
 import { useState } from 'react'
+import { DateRangeField } from '@/components/ui/DateRangeField'
 import { DraftInput } from '@/components/ui/DraftInput'
+import { PortalHost } from '@/components/ui/PortalHost'
 import { FEDERAL_STATES } from '@/features/holidays/federal-states'
 import {
   addAbsence,
@@ -14,7 +16,7 @@ import {
 } from '@/features/plan/plan-actions'
 import type { Absence, Household, HouseholdId, Plan } from '@/features/plan/plan-schema'
 import { cn } from '@/lib/cn'
-import { isIsoDay } from '@/lib/dates'
+import { isIsoDay, today, yearOf } from '@/lib/dates'
 
 type HouseholdsDialogProps = {
   open: boolean
@@ -85,54 +87,56 @@ export function HouseholdsDialog({ open, onClose, plan, year, onCommit }: Househ
             transition
             className="w-full max-w-3xl space-y-6 rounded-xl bg-white p-6 shadow-xl transition duration-150 data-closed:scale-95 data-closed:opacity-0"
           >
-            <div>
-              <DialogTitle className="text-lg font-semibold">Andere Haushalte</DialogTitle>
-              <p className="mt-1 text-sm text-zinc-600">
-                Diese Haushalte werden neben deinem Plan als Information angezeigt, zum Beispiel
-                wenn die Großeltern Schulferien haben oder die Cousinen verreist sind. Sie brauchen
-                keine Betreuung und kosten keine Urlaubstage. Alle Angaben werden wie der Plan
-                gemeinsam gespeichert.
-              </p>
-            </div>
+            <PortalHost>
+              <div>
+                <DialogTitle className="text-lg font-semibold">Andere Haushalte</DialogTitle>
+                <p className="mt-1 text-sm text-zinc-600">
+                  Diese Haushalte werden neben deinem Plan als Information angezeigt, zum Beispiel
+                  wenn die Großeltern Schulferien haben oder die Cousinen verreist sind. Sie
+                  brauchen keine Betreuung und kosten keine Urlaubstage. Alle Angaben werden wie der
+                  Plan gemeinsam gespeichert.
+                </p>
+              </div>
 
-            {plan.households.length === 0 && (
-              <p className="text-sm text-zinc-500">Noch keine anderen Haushalte angelegt.</p>
-            )}
-            {plan.households.map((household) => (
-              <HouseholdSection
-                key={household.id}
-                household={household}
-                plan={plan}
-                year={year}
-                onCommit={onCommit}
-                draft={absenceDrafts[household.id] ?? EMPTY_ABSENCE}
-                onDraft={(draft) => setAbsenceDrafts({ ...absenceDrafts, [household.id]: draft })}
-                onRemove={() => {
-                  // Ids are positional: drafts of later households would point to the wrong one.
-                  setAbsenceDrafts({})
-                  onCommit(removeHousehold(plan, household.id))
+              {plan.households.length === 0 && (
+                <p className="text-sm text-zinc-500">Noch keine anderen Haushalte angelegt.</p>
+              )}
+              {plan.households.map((household) => (
+                <HouseholdSection
+                  key={household.id}
+                  household={household}
+                  plan={plan}
+                  year={year}
+                  onCommit={onCommit}
+                  draft={absenceDrafts[household.id] ?? EMPTY_ABSENCE}
+                  onDraft={(draft) => setAbsenceDrafts({ ...absenceDrafts, [household.id]: draft })}
+                  onRemove={() => {
+                    // Ids are positional: drafts of later households would point to the wrong one.
+                    setAbsenceDrafts({})
+                    onCommit(removeHousehold(plan, household.id))
+                  }}
+                />
+              ))}
+
+              <AddHouseholdForm
+                draft={householdDraft}
+                onDraft={setHouseholdDraft}
+                onAdd={(household) => {
+                  onCommit(addHousehold(plan, household).plan)
+                  setHouseholdDraft(EMPTY_HOUSEHOLD)
                 }}
               />
-            ))}
 
-            <AddHouseholdForm
-              draft={householdDraft}
-              onDraft={setHouseholdDraft}
-              onAdd={(household) => {
-                onCommit(addHousehold(plan, household).plan)
-                setHouseholdDraft(EMPTY_HOUSEHOLD)
-              }}
-            />
-
-            <div className="flex justify-end">
-              <button
-                type="button"
-                className="rounded-md bg-zinc-900 px-4 py-2 text-sm font-semibold text-white hover:bg-zinc-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-600"
-                onClick={close}
-              >
-                Fertig
-              </button>
-            </div>
+              <div className="flex justify-end">
+                <button
+                  type="button"
+                  className="rounded-md bg-zinc-900 px-4 py-2 text-sm font-semibold text-white hover:bg-zinc-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-600"
+                  onClick={close}
+                >
+                  Fertig
+                </button>
+              </div>
+            </PortalHost>
           </DialogPanel>
         </div>
       </div>
@@ -243,7 +247,7 @@ type AbsenceRowProps = {
 
 function AbsenceRow({ absence, onChange, onRemove }: AbsenceRowProps) {
   return (
-    <div className="grid grid-cols-[minmax(0,1fr)_auto] gap-2 sm:grid-cols-[minmax(0,1fr)_9.5rem_9.5rem_auto]">
+    <div className="grid grid-cols-[minmax(0,1fr)_auto] gap-2 sm:grid-cols-[minmax(0,1fr)_16rem_auto]">
       <DraftInput
         aria-label="Ort"
         placeholder="Ort, z. B. Mallorca"
@@ -251,27 +255,12 @@ function AbsenceRow({ absence, onChange, onRemove }: AbsenceRowProps) {
         maxLength={60}
         onCommit={(place) => onChange({ place })}
       />
-      <input
-        type="date"
-        aria-label="Von"
-        className={cn(fieldClass, 'max-sm:col-start-1')}
-        value={absence.start}
-        max={absence.end}
-        onChange={(event) => {
-          const start = event.target.value
-          if (isIsoDay(start) && start <= absence.end) onChange({ start })
-        }}
-      />
-      <input
-        type="date"
-        aria-label="Bis"
-        className={cn(fieldClass, 'max-sm:col-start-1')}
-        value={absence.end}
-        min={absence.start}
-        onChange={(event) => {
-          const end = event.target.value
-          if (isIsoDay(end) && end >= absence.start) onChange({ end })
-        }}
+      <DateRangeField
+        aria-label={`Zeitraum ${absence.place || 'der Abwesenheit'}`}
+        className="max-sm:col-start-1"
+        start={absence.start}
+        end={absence.end}
+        onChange={(range) => onChange(range)}
       />
       <button
         type="button"
@@ -301,7 +290,7 @@ function AddAbsenceForm({ year, draft, onDraft, onAdd }: AddAbsenceFormProps) {
 
   return (
     <form
-      className="grid grid-cols-[minmax(0,1fr)_auto] gap-2 rounded-lg bg-zinc-50 p-3 ring-1 ring-zinc-200 sm:grid-cols-[minmax(0,1fr)_9.5rem_9.5rem_auto]"
+      className="grid grid-cols-[minmax(0,1fr)_auto] gap-2 rounded-lg bg-zinc-50 p-3 ring-1 ring-zinc-200 sm:grid-cols-[minmax(0,1fr)_16rem_auto]"
       onSubmit={(event) => {
         event.preventDefault()
         if (isValid) onAdd()
@@ -316,23 +305,15 @@ function AddAbsenceForm({ year, draft, onDraft, onAdd }: AddAbsenceFormProps) {
         value={place}
         onChange={(event) => onDraft({ ...draft, place: event.target.value })}
       />
-      <input
-        type="date"
-        aria-label="Von"
-        className={cn(fieldClass, 'max-sm:col-start-1')}
-        value={start}
-        min={`${year - 1}-01-01`}
-        max={`${year + 1}-12-31`}
-        onChange={(event) => onDraft({ ...draft, start: event.target.value })}
-      />
-      <input
-        type="date"
-        aria-label="Bis (leer lassen für einen einzelnen Tag)"
-        title="Leer lassen für einen einzelnen Tag"
-        className={cn(fieldClass, 'max-sm:col-start-1')}
-        value={end}
-        min={start || undefined}
-        onChange={(event) => onDraft({ ...draft, end: event.target.value })}
+      <DateRangeField
+        aria-label="Zeitraum der Abwesenheit (für einen Tag zweimal denselben Tag wählen)"
+        className="max-sm:col-start-1"
+        start={start}
+        end={end}
+        minValue={`${year - 1}-01-01`}
+        maxValue={`${year + 1}-12-31`}
+        initialDay={yearOf(today()) === year ? undefined : `${year}-01-01`}
+        onChange={(range) => onDraft({ ...draft, ...range })}
       />
       <button
         type="submit"

@@ -1,7 +1,9 @@
 import { Dialog, DialogBackdrop, DialogPanel, DialogTitle } from '@headlessui/react'
 import { ArrowUturnLeftIcon, PlusIcon, TrashIcon } from '@heroicons/react/20/solid'
 import { useState } from 'react'
+import { DateRangeField } from '@/components/ui/DateRangeField'
 import { DraftInput } from '@/components/ui/DraftInput'
+import { PortalHost } from '@/components/ui/PortalHost'
 import { applyCalendarEdits, type Period, type YearPeriods } from '@/features/holidays/periods'
 import {
   addCustomDay,
@@ -12,7 +14,7 @@ import {
 } from '@/features/plan/plan-actions'
 import type { Plan } from '@/features/plan/plan-schema'
 import { cn } from '@/lib/cn'
-import { formatDayShort, isIsoDay } from '@/lib/dates'
+import { formatDayShort, isIsoDay, today, yearOf } from '@/lib/dates'
 import { IcsImport } from './IcsImport'
 
 type CalendarDialogProps = {
@@ -78,82 +80,84 @@ export function CalendarDialog({
             transition
             className="w-full max-w-3xl space-y-6 rounded-xl bg-white p-6 shadow-xl transition duration-150 data-closed:scale-95 data-closed:opacity-0"
           >
-            <div>
-              <DialogTitle className="text-lg font-semibold">
-                Ferien und Feiertage {year} anpassen
-              </DialogTitle>
-              <p className="mt-1 text-sm text-zinc-600">
-                Ferien und Feiertage für {federalStateName} kommen von mehr-schulferien.de. Du
-                kannst sie hier korrigieren oder entfernen und eigene schulfreie Tage ergänzen. Alle
-                Änderungen werden wie der Plan gemeinsam gespeichert.
-              </p>
-            </div>
+            <PortalHost>
+              <div>
+                <DialogTitle className="text-lg font-semibold">
+                  Ferien und Feiertage {year} anpassen
+                </DialogTitle>
+                <p className="mt-1 text-sm text-zinc-600">
+                  Ferien und Feiertage für {federalStateName} kommen von mehr-schulferien.de. Du
+                  kannst sie hier korrigieren oder entfernen und eigene schulfreie Tage ergänzen.
+                  Alle Änderungen werden wie der Plan gemeinsam gespeichert.
+                </p>
+              </div>
 
-            <section className="space-y-2">
-              <h3 className="text-sm font-semibold">Eigene schulfreie Tage</h3>
-              <p className="text-xs text-zinc-600">
-                Zum Beispiel Studientag, Hort oder Kita geschlossen. Sie zählen wie Ferien: Das Kind
-                ist zu Hause und der Tag braucht eine Betreuung. Termine aus einer iCal-Datei (etwa
-                vom Schulkalender) kannst du laden und auswählen.
-              </p>
-              {customDays.map(({ day, index }) => (
-                <PeriodRow
-                  key={index}
-                  period={day}
-                  onChange={(next) => onCommit(updateCustomDay(plan, index, next))}
-                  action={
-                    <button
-                      type="button"
-                      className={iconButtonClass}
-                      aria-label={`${day.name || 'Eintrag'} löschen`}
-                      onClick={() => onCommit(removeCustomDay(plan, index))}
-                    >
-                      <TrashIcon className="size-4" />
-                    </button>
-                  }
+              <section className="space-y-2">
+                <h3 className="text-sm font-semibold">Eigene schulfreie Tage</h3>
+                <p className="text-xs text-zinc-600">
+                  Zum Beispiel Studientag, Hort oder Kita geschlossen. Sie zählen wie Ferien: Das
+                  Kind ist zu Hause und der Tag braucht eine Betreuung. Termine aus einer iCal-Datei
+                  (etwa vom Schulkalender) kannst du laden und auswählen.
+                </p>
+                {customDays.map(({ day, index }) => (
+                  <PeriodRow
+                    key={index}
+                    period={day}
+                    onChange={(next) => onCommit(updateCustomDay(plan, index, next))}
+                    action={
+                      <button
+                        type="button"
+                        className={iconButtonClass}
+                        aria-label={`${day.name || 'Eintrag'} löschen`}
+                        onClick={() => onCommit(removeCustomDay(plan, index))}
+                      >
+                        <TrashIcon className="size-4" />
+                      </button>
+                    }
+                  />
+                ))}
+                <IcsImport
+                  year={year}
+                  calendar={applyCalendarEdits(source, plan)}
+                  customDays={plan.customDays}
+                  onImport={(days) => onCommit(days.reduce(addCustomDay, plan))}
                 />
-              ))}
-              <IcsImport
-                year={year}
-                calendar={applyCalendarEdits(source, plan)}
-                customDays={plan.customDays}
-                onImport={(days) => onCommit(days.reduce(addCustomDay, plan))}
-              />
-              <AddCustomDay
-                year={year}
-                draft={draft}
-                onDraft={setDraft}
-                onAdd={(day) => {
-                  onCommit(addCustomDay(plan, day))
-                  setDraft(EMPTY_CUSTOM_DAY)
-                }}
-              />
-            </section>
+                <AddCustomDay
+                  year={year}
+                  draft={draft}
+                  onDraft={setDraft}
+                  onAdd={(day) => {
+                    onCommit(addCustomDay(plan, day))
+                    setDraft(EMPTY_CUSTOM_DAY)
+                  }}
+                />
+              </section>
 
-            <ImportedSection
-              title="Ferien"
-              kind="school"
-              periods={source.schoolHolidays.filter((period) => touchesYear(period, year))}
-              plan={plan}
-              onCommit={onCommit}
-            />
-            <ImportedSection
-              title="Feiertage"
-              kind="public"
-              periods={source.publicHolidays.filter((period) => touchesYear(period, year))}
-              plan={plan}
-              onCommit={onCommit}
-            />
+              <ImportedSection
+                title="Ferien"
+                kind="school"
+                periods={source.schoolHolidays.filter((period) => touchesYear(period, year))}
+                plan={plan}
+                onCommit={onCommit}
+              />
+              <ImportedSection
+                title="Feiertage"
+                kind="public"
+                periods={source.publicHolidays.filter((period) => touchesYear(period, year))}
+                plan={plan}
+                onCommit={onCommit}
+              />
 
-            <div className="flex justify-end">
-              <button
-                type="button"
-                className="rounded-md bg-zinc-900 px-4 py-2 text-sm font-semibold text-white hover:bg-zinc-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-600"
-                onClick={close}
-              >
-                Fertig
-              </button>
-            </div>
+              <div className="flex justify-end">
+                <button
+                  type="button"
+                  className="rounded-md bg-zinc-900 px-4 py-2 text-sm font-semibold text-white hover:bg-zinc-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-600"
+                  onClick={close}
+                >
+                  Fertig
+                </button>
+              </div>
+            </PortalHost>
           </DialogPanel>
         </div>
       </div>
@@ -247,7 +251,7 @@ type PeriodRowProps = {
 function PeriodRow({ period, isRemoved = false, hint, onChange, action }: PeriodRowProps) {
   return (
     <div>
-      <div className="grid grid-cols-[minmax(0,1fr)_auto] gap-2 sm:grid-cols-[minmax(0,1fr)_9.5rem_9.5rem_auto]">
+      <div className="grid grid-cols-[minmax(0,1fr)_auto] gap-2 sm:grid-cols-[minmax(0,1fr)_16rem_auto]">
         <DraftInput
           aria-label="Name"
           value={period.name}
@@ -256,29 +260,13 @@ function PeriodRow({ period, isRemoved = false, hint, onChange, action }: Period
           className={cn('disabled:bg-zinc-50 disabled:text-zinc-400', isRemoved && 'line-through')}
           onCommit={(name) => onChange({ name })}
         />
-        <input
-          type="date"
-          aria-label="Von"
-          className={cn(dateClass, 'max-sm:col-start-1')}
-          value={period.start}
-          max={period.end}
-          disabled={isRemoved}
-          onChange={(event) => {
-            const start = event.target.value
-            if (isIsoDay(start) && start <= period.end) onChange({ start })
-          }}
-        />
-        <input
-          type="date"
-          aria-label="Bis"
-          className={cn(dateClass, 'max-sm:col-start-1')}
-          value={period.end}
-          min={period.start}
-          disabled={isRemoved}
-          onChange={(event) => {
-            const end = event.target.value
-            if (isIsoDay(end) && end >= period.start) onChange({ end })
-          }}
+        <DateRangeField
+          aria-label={`Zeitraum ${period.name}`}
+          className="max-sm:col-start-1"
+          start={period.start}
+          end={period.end}
+          isDisabled={isRemoved}
+          onChange={(range) => onChange(range)}
         />
         <div className="max-sm:col-start-2 max-sm:row-start-1">{action}</div>
       </div>
@@ -301,7 +289,7 @@ function AddCustomDay({ year, draft, onDraft, onAdd }: AddCustomDayProps) {
 
   return (
     <form
-      className="grid grid-cols-[minmax(0,1fr)_auto] gap-2 rounded-lg bg-zinc-50 p-3 ring-1 ring-zinc-200 sm:grid-cols-[minmax(0,1fr)_9.5rem_9.5rem_auto]"
+      className="grid grid-cols-[minmax(0,1fr)_auto] gap-2 rounded-lg bg-zinc-50 p-3 ring-1 ring-zinc-200 sm:grid-cols-[minmax(0,1fr)_16rem_auto]"
       onSubmit={(event) => {
         event.preventDefault()
         if (day) onAdd(day)
@@ -316,23 +304,15 @@ function AddCustomDay({ year, draft, onDraft, onAdd }: AddCustomDayProps) {
         value={name}
         onChange={(event) => onDraft({ ...draft, name: event.target.value })}
       />
-      <input
-        type="date"
-        aria-label="Von"
-        className={cn(dateClass, 'max-sm:col-start-1')}
-        value={start}
-        min={`${year - 1}-01-01`}
-        max={`${year + 1}-12-31`}
-        onChange={(event) => onDraft({ ...draft, start: event.target.value })}
-      />
-      <input
-        type="date"
-        aria-label="Bis (leer lassen für einen einzelnen Tag)"
-        title="Leer lassen für einen einzelnen Tag"
-        className={cn(dateClass, 'max-sm:col-start-1')}
-        value={end}
-        min={start || undefined}
-        onChange={(event) => onDraft({ ...draft, end: event.target.value })}
+      <DateRangeField
+        aria-label="Zeitraum des schulfreien Tags (für einen Tag zweimal denselben Tag wählen)"
+        className="max-sm:col-start-1"
+        start={start}
+        end={end}
+        minValue={`${year - 1}-01-01`}
+        maxValue={`${year + 1}-12-31`}
+        initialDay={yearOf(today()) === year ? undefined : `${year}-01-01`}
+        onChange={(range) => onDraft({ ...draft, ...range })}
       />
       <button
         type="submit"

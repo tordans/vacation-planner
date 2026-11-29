@@ -16,8 +16,9 @@ final class CalendarTest extends ApiTestCase
         'p' => [['n' => 'Maren', 'w' => [1, 2, 3, 4, 5]], ['n' => 'Tobias', 'w' => [1, 2, 3, 4]]],
         'e' => [
             ['2026-10-19', '2026-10-29', 1, 3, 'Frankreich', 'Fähre; Hund, Katze'],
-            ['2026-10-30', '2026-10-30', 0, 4, '', ''],
+            ['2026-10-30', '2026-10-30', 0, 12, '', ''],
             ['2026-08-01', '2026-08-10', 1, 3, 'Idee Ostsee', '', 1],
+            ['2026-07-01', '2026-07-10', 1, 3, 'Verworfen Harz', '', 2],
             ['2026-12-31', '2026-12-01', 1, 3, 'kaputt', ''],
             'kein Eintrag',
         ],
@@ -68,11 +69,12 @@ final class CalendarTest extends ApiTestCase
         self::assertStringContainsString("DTSTART;VALUE=DATE:20261019\r\nDTEND;VALUE=DATE:20261030\r\nSUMMARY:Urlaubsplan: Frankreich\r\n", $ics);
         self::assertStringContainsString('Betreuung: Maren\, Tobias\nNotiz: Fähre\; Hund\, Katze', $ics);
         self::assertStringContainsString('SUMMARY:Urlaubsplan: Zu Hause', $ics);
-        self::assertStringContainsString('Betreuung: Großeltern', $ics);
+        self::assertStringContainsString('Betreuung: Großeltern\, Ferienbetreuung', $ics);
         self::assertStringContainsString('SUMMARY:Urlaubsplan: Tobias Urlaub', $ics);
         self::assertStringContainsString('SUMMARY:Urlaubsplan: Schulfrei – Zeugnisausgabe Halbjahr 2027', $ics);
         self::assertStringContainsString('URL:https://vacation.ingsparks.de/?year=2026&from=2026-10-19&to=2026-10-29', $ics);
         self::assertStringNotContainsString('Idee Ostsee', $ics);
+        self::assertStringNotContainsString('Verworfen Harz', $ics);
     }
 
     public function testFeedNeverContainsAnyKey(): void
