@@ -2,14 +2,12 @@
 const strict = process.env.KNIP_STRICT === '1'
 
 export default {
-  entry: [
-    'src/main.tsx',
-    'src/router.tsx',
-    'tests/**/*.ts',
-    'vite.config.ts',
-    'vitest.config.ts',
-    'oxlint.config.mjs',
-    'oxfmt.config.mjs',
+  entry: ['src/main.tsx', 'src/router.tsx', 'tests/**/*.ts'],
+  ignoreDependencies: [
+    // Tests import `vitest` from Bun itself, so it is not in `package.json`
+    'vitest',
+    // `bun lint` loads it, see `plugins` in `bunfig.toml`
+    'eslint-plugin-compat',
   ],
   rules: {
     files: 'error',

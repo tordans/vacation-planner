@@ -1,4 +1,9 @@
 {
-  "recommendations": ["TypeScriptTeam.native-preview", "oxc.oxc-vscode"],
-  "unwantedRecommendations": ["dbaeumer.vscode-eslint", "esbenp.prettier-vscode"]
+  "recommendations": ["TypeScriptTeam.native-preview"],
+  "unwantedRecommendations": [
+    "dbaeumer.vscode-eslint",
+    "esbenp.prettier-vscode",
+    "oxc.oxc-vscode",
+    "vitest.explorer"
+  ]
 }

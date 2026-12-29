@@ -50,7 +50,7 @@ Use `&&` only inside a single step when the shell must run multiple commands as 
 "seed:4migrate-reset": "bun --env-file=../.env --env-file=../.env.local prisma migrate reset --force",
 
 // ✅ Verify — reuse leaf scripts, no check-ci:* namespace
-"lint-check": "oxlint --deny-warnings -c oxlint.config.mjs .",
+"lint-check": "bun lint --no-script --deny-warnings .",
 "check-ci": "bun run --parallel type-check lint-check format-check test-run",
 
 // ✅ Standalone

@@ -74,7 +74,7 @@ only third-party request is the holiday data from mehr-schulferien.de. Details:
 
 ## Development
 
-Requires [Bun](https://bun.sh) >= 1.3.14 and Docker (for the PHP API in development).
+Requires [Bun](https://bun.sh) (version see `.bun-version`) and Docker (for the PHP API in development).
 
 ```bash
 bun install

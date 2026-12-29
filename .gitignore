@@ -11,7 +11,7 @@ node_modules
 dist
 dist-ssr
 *.local
-.tsbuildinfo-app
+*.tsbuildinfo
 *.sqlite
 *.sqlite3
 
