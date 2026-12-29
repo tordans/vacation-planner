@@ -1,7 +1,7 @@
 import { useMutation } from '@tanstack/react-query'
 import { useId, useState } from 'react'
 import { primaryButtonClass } from '@/components/ui/classes'
-import { type CreatePlanFailure, createPlan } from './api-client'
+import { createPlan, type CreatePlanFailure } from './api-client'
 import { storeKey } from './key-store'
 import { LinkCopy } from './LinkCopy'
 

@@ -4,7 +4,7 @@ import type { Period, YearPeriods } from '@/features/holidays/periods'
 import { touchesYear } from '@/features/plan/plan-actions'
 import { cn } from '@/lib/cn'
 import { formatDayRange } from '@/lib/dates'
-import { importStatus, parseIcs, type ImportStatus } from './ics-import'
+import { type ImportStatus, importStatus, parseIcs } from './ics-import'
 
 const MAX_FILE_BYTES = 1_000_000
 

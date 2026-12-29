@@ -6,12 +6,12 @@ import {
   PlusIcon,
 } from '@heroicons/react/20/solid'
 import {
-  useRef,
-  useState,
   type KeyboardEvent,
   type MouseEvent,
   type PointerEvent,
   type ReactNode,
+  useRef,
+  useState,
 } from 'react'
 import { DateRangeDisplay } from '@/components/ui/DateDisplay'
 import { Tooltip } from '@/components/ui/tooltip'
@@ -19,32 +19,32 @@ import { federalStateByCode } from '@/features/holidays/federal-states'
 import type { Calendar, Period } from '@/features/holidays/periods'
 import { costsLeave, leaveAccount, rangeCost } from '@/features/plan/leave-account'
 import {
+  addAbsence,
   addEntry,
-  ANY_DAY,
   addPersonalLeave,
+  ANY_DAY,
   blockersFor,
+  type DayRange,
   freeWindow,
+  isHouseholdId,
   movableWindow,
+  removeAbsence,
   removeEntry,
   removePersonalLeave,
-  addAbsence,
-  isHouseholdId,
-  removeAbsence,
-  updateAbsence,
   toggleCarer,
+  updateAbsence,
   updateEntry,
   updatePersonalLeave,
-  type DayRange,
 } from '@/features/plan/plan-actions'
 import {
-  CARERS,
   carerLabel,
+  CARERS,
+  type FamilyEntry,
+  fixedEntries,
+  type HouseholdId,
   isParentRole,
   PARENT_ROLES,
   parentLabel,
-  fixedEntries,
-  type FamilyEntry,
-  type HouseholdId,
   type ParentRole,
   type Plan,
 } from '@/features/plan/plan-schema'
@@ -59,22 +59,22 @@ import {
   formatDay,
   formatDayFull,
   formatDayRange,
+  type IsoDay,
   isoWeekday,
   maxDay,
   minDay,
   today,
   WEEKDAY_LABELS,
-  type IsoDay,
 } from '@/lib/dates'
 import {
   boxFor,
   createScale,
   dayAtOffset,
   DEFAULT_ZOOM_INDEX,
+  type DragMode,
   dragPreview,
   MAX_RANGE_DAYS,
   ZOOM_LEVELS,
-  type DragMode,
 } from './gantt-scale'
 import { GanttBar } from './GanttBar'
 import { GanttEditor, type Selection } from './GanttEditor'

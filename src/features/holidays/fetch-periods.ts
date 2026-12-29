@@ -1,6 +1,6 @@
 import { z } from 'zod'
 import { isIsoDay } from '@/lib/dates'
-import { normalizePeriods, schoolHolidayLabel, type Period, type YearPeriods } from './periods'
+import { normalizePeriods, type Period, schoolHolidayLabel, type YearPeriods } from './periods'
 
 const API_BASE = 'https://www.mehr-schulferien.de/api/v2.1'
 

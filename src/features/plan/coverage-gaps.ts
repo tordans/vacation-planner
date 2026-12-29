@@ -1,5 +1,5 @@
 import type { Calendar } from '@/features/holidays/periods'
-import { eachDay, isoWeekday, yearOf, type IsoDay } from '@/lib/dates'
+import { eachDay, type IsoDay, isoWeekday, yearOf } from '@/lib/dates'
 import { fixedEntries, type Plan } from './plan-schema'
 
 /**

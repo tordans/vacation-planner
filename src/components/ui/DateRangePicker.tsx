@@ -1,5 +1,5 @@
 import { CalendarDaysIcon, ChevronLeftIcon, ChevronRightIcon } from '@heroicons/react/20/solid'
-import { parseDate, type CalendarDate } from '@internationalized/date'
+import { type CalendarDate, parseDate } from '@internationalized/date'
 import {
   Button,
   CalendarCell,
@@ -19,7 +19,7 @@ import {
   RangeCalendar,
 } from 'react-aria-components'
 import { cn } from '@/lib/cn'
-import { isIsoDay, today, type IsoDay } from '@/lib/dates'
+import { isIsoDay, type IsoDay, today } from '@/lib/dates'
 
 /** Only German: the build drops the other React Aria locales (see `vite.config.ts`). */
 const LOCALE = 'de-DE'

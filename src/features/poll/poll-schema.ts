@@ -1,6 +1,6 @@
 import { z } from 'zod'
 import { FEDERAL_STATES } from '@/features/holidays/federal-states'
-import { isIsoDay, yearOf, type IsoDay } from '@/lib/dates'
+import { isIsoDay, type IsoDay, yearOf } from '@/lib/dates'
 
 /** The one section that is not a family: windows in which everyone could meet. */
 export const CHANCEN_SECTION = 'Chancen'

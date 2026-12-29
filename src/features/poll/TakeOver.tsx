@@ -7,7 +7,7 @@ import { SaveStatus } from '@/features/server/SaveStatus'
 import { ServerNotices } from '@/features/server/ServerNotices'
 import { today, yearOf } from '@/lib/dates'
 import type { Poll } from './poll-schema'
-import { takeOverHousehold, takeOverIdea, takeoverItems, type TakeoverItem } from './poll-takeover'
+import { takeOverHousehold, takeOverIdea, type TakeoverItem, takeoverItems } from './poll-takeover'
 
 /**
  * "In deinen Plan übernehmen": only rendered while this device holds a plan key. The plan is

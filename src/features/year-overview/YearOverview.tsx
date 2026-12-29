@@ -1,7 +1,7 @@
 import type { Calendar, Period } from '@/features/holidays/periods'
 import { coverageGaps } from '@/features/plan/coverage-gaps'
 import type { DayRange } from '@/features/plan/plan-actions'
-import { PARENT_ROLES, parentLabel, type Household, type Plan } from '@/features/plan/plan-schema'
+import { type Household, PARENT_ROLES, parentLabel, type Plan } from '@/features/plan/plan-schema'
 import { CARER_STYLES, STAY_STYLES } from '@/features/plan/styles'
 import { useNow } from '@/hooks/use-now'
 import { cn } from '@/lib/cn'

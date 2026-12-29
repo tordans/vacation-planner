@@ -4,8 +4,8 @@ import { fetchYearPeriods } from './fetch-periods'
 import {
   applyCalendarEdits,
   buildCalendar,
-  normalizePeriods,
   type CalendarEdits,
+  normalizePeriods,
   type YearPeriods,
 } from './periods'
 

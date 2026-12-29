@@ -6,8 +6,8 @@ import {
   saveStateOf,
   shouldScheduleSave,
   shownPlan,
-  syncReducer,
   type SyncEvent,
+  syncReducer,
   type SyncState,
 } from '@/features/server/sync-state'
 import { familyPlan } from './fixtures'

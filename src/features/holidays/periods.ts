@@ -1,4 +1,4 @@
-import { addDays, eachDay, isoWeekday, type IsoDay } from '@/lib/dates'
+import { addDays, eachDay, type IsoDay, isoWeekday } from '@/lib/dates'
 
 export type Period = {
   name: string

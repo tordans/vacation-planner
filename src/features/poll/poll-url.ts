@@ -1,5 +1,5 @@
 import { compressToEncodedURIComponent, decompressFromEncodedURIComponent } from 'lz-string'
-import { EMPTY_POLL, pollSchema, type Poll } from './poll-schema'
+import { EMPTY_POLL, type Poll, pollSchema } from './poll-schema'
 
 /**
  * The poll lives in the fragment (`#d=…`), which browsers never send to a server. The alphabet

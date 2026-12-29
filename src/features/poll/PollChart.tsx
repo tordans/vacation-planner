@@ -3,11 +3,11 @@ import { useNow } from '@/hooks/use-now'
 import { cn } from '@/lib/cn'
 import { daysBetween, formatDayRange, today } from '@/lib/dates'
 import {
+  type ChartLayout,
   computeChartLayout,
   frameOf,
   MIN_WEEK_WIDTH_PX,
   withWeekends,
-  type ChartLayout,
 } from './poll-chart'
 import type { PollRow } from './poll-data'
 import type { PollRange } from './poll-schema'

@@ -1,7 +1,7 @@
 import type { Calendar } from '@/features/holidays/periods'
 import type { DayRange } from '@/features/plan/plan-actions'
 import { fixedEntries, type Plan } from '@/features/plan/plan-schema'
-import { addDays, isoWeekday, type IsoDay } from '@/lib/dates'
+import { addDays, type IsoDay, isoWeekday } from '@/lib/dates'
 
 const PADDING_DAYS = 7
 

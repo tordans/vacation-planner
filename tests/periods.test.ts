@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { applyCalendarEdits, deriveBridgeDays, normalizePeriods } from '@/features/holidays/periods'
-import { BERLIN_2027, berlin2027 } from './fixtures'
+import { berlin2027, BERLIN_2027 } from './fixtures'
 
 describe('deriveBridgeDays', () => {
   it('finds the Friday after Ascension Day in Berlin 2027', () => {

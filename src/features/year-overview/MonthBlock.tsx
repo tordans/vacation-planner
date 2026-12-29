@@ -4,9 +4,9 @@ import { federalStateByCode } from '@/features/holidays/federal-states'
 import type { Calendar, Period } from '@/features/holidays/periods'
 import {
   carerLabel,
-  parentLabel,
-  PARENT_ROLES,
   type Household,
+  PARENT_ROLES,
+  parentLabel,
   type Plan,
 } from '@/features/plan/plan-schema'
 import { CARER_STYLES, STAY_STYLES, stayTitle } from '@/features/plan/styles'
@@ -14,11 +14,11 @@ import { cn } from '@/lib/cn'
 import {
   addDays,
   formatDayFull,
+  type IsoDay,
   isoWeek,
   isoWeekday,
   MONTH_NAMES,
   WEEKDAY_LABELS,
-  type IsoDay,
 } from '@/lib/dates'
 import { paddedRange } from './zoom-range'
 

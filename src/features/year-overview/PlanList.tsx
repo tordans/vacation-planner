@@ -1,7 +1,7 @@
 import { DateDisplay, DateRangeDisplay } from '@/components/ui/DateDisplay'
 import type { Calendar } from '@/features/holidays/periods'
 import { rangeCost } from '@/features/plan/leave-account'
-import { touchesYear, type DayRange } from '@/features/plan/plan-actions'
+import { type DayRange, touchesYear } from '@/features/plan/plan-actions'
 import { carerLabel, PARENT_ROLES, parentLabel, type Plan } from '@/features/plan/plan-schema'
 import { CARER_STYLES, STAY_STYLES, stayTitle } from '@/features/plan/styles'
 import { cn } from '@/lib/cn'

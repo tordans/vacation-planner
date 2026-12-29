@@ -1,5 +1,5 @@
 import type { Period, YearPeriods } from '@/features/holidays/periods'
-import { addDays, eachDay, isIsoDay, isoWeekday, type IsoDay } from '@/lib/dates'
+import { addDays, eachDay, isIsoDay, type IsoDay, isoWeekday } from '@/lib/dates'
 
 /** Longest name a school-free day may have (same limit as the form). */
 const NAME_MAX_LENGTH = 60

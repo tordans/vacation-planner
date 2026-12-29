@@ -1,8 +1,8 @@
 import { DateRangeDisplay } from '@/components/ui/DateDisplay'
 import type { Calendar } from '@/features/holidays/periods'
-import { touchesYear, type DayRange } from '@/features/plan/plan-actions'
+import { type DayRange, touchesYear } from '@/features/plan/plan-actions'
 import { cn } from '@/lib/cn'
-import { addDays, formatDay, isoWeekday, yearOf, type IsoDay } from '@/lib/dates'
+import { addDays, formatDay, type IsoDay, isoWeekday, yearOf } from '@/lib/dates'
 import { paddedRange } from './zoom-range'
 
 type HolidayListProps = {

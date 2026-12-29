@@ -1,6 +1,6 @@
 import type { Period } from '@/features/holidays/periods'
 import { touchesYear } from '@/features/plan/plan-actions'
-import { openIdeas, type FamilyEntry, type Plan } from '@/features/plan/plan-schema'
+import { type FamilyEntry, openIdeas, type Plan } from '@/features/plan/plan-schema'
 import { addFamily, addHolidays, addRange, isChancen } from './poll-data'
 import { CHANCEN_SECTION, MAX_FAMILY_NAME_LENGTH, MAX_TITLE_LENGTH, type Poll } from './poll-schema'
 
