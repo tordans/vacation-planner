@@ -21,7 +21,7 @@ export function DateRangeField(props: DateRangeFieldProps) {
           )}
           <div
             className={cn(
-              'h-9 rounded-md border border-zinc-300 bg-white shadow-xs',
+              'h-9 rounded-md border border-zinc-300 dark:border-white/15 bg-white dark:bg-white/5 shadow-xs',
               props.label && 'mt-1',
             )}
           />

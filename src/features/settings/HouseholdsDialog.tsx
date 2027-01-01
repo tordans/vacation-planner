@@ -27,9 +27,9 @@ type HouseholdsDialogProps = {
 }
 
 const fieldClass =
-  'block w-full rounded-md border-zinc-300 text-sm shadow-xs focus:border-sky-600 focus:ring-sky-600 disabled:bg-zinc-50 disabled:text-zinc-400'
+  'block w-full rounded-md border-zinc-300 dark:border-white/15 text-sm shadow-xs focus:border-sky-600 dark:bg-white/5 dark:focus:border-sky-500 focus:ring-sky-600 disabled:bg-zinc-50 dark:disabled:bg-white/2.5 disabled:text-zinc-400 dark:disabled:text-zinc-500'
 const iconButtonClass =
-  'inline-flex size-9 shrink-0 items-center justify-center rounded-md text-zinc-500 ring-1 ring-zinc-300 ring-inset hover:bg-zinc-50 hover:text-zinc-900 focus-visible:outline-2 focus-visible:outline-sky-600'
+  'inline-flex size-9 shrink-0 items-center justify-center rounded-md text-zinc-500 dark:text-zinc-400 ring-1 ring-zinc-300 dark:ring-white/15 ring-inset hover:bg-zinc-50 dark:hover:bg-white/5 hover:text-zinc-900 dark:hover:text-white focus-visible:outline-2 focus-visible:outline-sky-600'
 
 type AbsenceDraft = { place: string; start: string; end: string }
 type HouseholdDraft = { name: string; federalState: string }
@@ -79,18 +79,18 @@ export function HouseholdsDialog({ open, onClose, plan, year, onCommit }: Househ
     <Dialog open={open} onClose={close} className="relative z-40">
       <DialogBackdrop
         transition
-        className="fixed inset-0 bg-zinc-950/30 transition duration-150 data-closed:opacity-0"
+        className="fixed inset-0 bg-zinc-950/30 transition duration-150 data-closed:opacity-0 dark:bg-zinc-950/70"
       />
       <div className="fixed inset-0 overflow-y-auto p-4">
         <div className="flex min-h-full items-start justify-center">
           <DialogPanel
             transition
-            className="w-full max-w-3xl space-y-6 rounded-xl bg-white p-6 shadow-xl transition duration-150 data-closed:scale-95 data-closed:opacity-0"
+            className="w-full max-w-3xl space-y-6 rounded-xl bg-white p-6 shadow-xl transition duration-150 data-closed:scale-95 data-closed:opacity-0 dark:bg-zinc-900 dark:ring-1 dark:ring-white/10"
           >
             <PortalHost>
               <div>
                 <DialogTitle className="text-lg font-semibold">Andere Haushalte</DialogTitle>
-                <p className="mt-1 text-sm text-zinc-600">
+                <p className="mt-1 text-sm text-zinc-600 dark:text-zinc-400">
                   Diese Haushalte werden neben deinem Plan als Information angezeigt, zum Beispiel
                   wenn die Großeltern Schulferien haben oder die Cousinen verreist sind. Sie
                   brauchen keine Betreuung und kosten keine Urlaubstage. Alle Angaben werden wie der
@@ -99,7 +99,9 @@ export function HouseholdsDialog({ open, onClose, plan, year, onCommit }: Househ
               </div>
 
               {plan.households.length === 0 && (
-                <p className="text-sm text-zinc-500">Noch keine anderen Haushalte angelegt.</p>
+                <p className="text-sm text-zinc-500 dark:text-zinc-400">
+                  Noch keine anderen Haushalte angelegt.
+                </p>
               )}
               {plan.households.map((household) => (
                 <HouseholdSection
@@ -130,7 +132,7 @@ export function HouseholdsDialog({ open, onClose, plan, year, onCommit }: Househ
               <div className="flex justify-end">
                 <button
                   type="button"
-                  className="rounded-md bg-zinc-900 px-4 py-2 text-sm font-semibold text-white hover:bg-zinc-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-600"
+                  className="rounded-md bg-zinc-900 px-4 py-2 text-sm font-semibold text-white hover:bg-zinc-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-600 dark:bg-zinc-600 dark:hover:bg-zinc-500"
                   onClick={close}
                 >
                   Fertig
@@ -169,7 +171,7 @@ function HouseholdSection({
   const absencesInOtherYears = household.absences.length - absences.length
 
   return (
-    <section className="space-y-3 rounded-lg p-4 ring-1 ring-zinc-200">
+    <section className="space-y-3 rounded-lg p-4 ring-1 ring-zinc-200 dark:ring-white/10">
       <div className="grid grid-cols-[minmax(0,1fr)_auto] gap-2 sm:grid-cols-[minmax(0,1fr)_12rem_auto]">
         <DraftInput
           aria-label="Name des Haushalts"
@@ -209,7 +211,9 @@ function HouseholdSection({
       <div className="space-y-2">
         <h4 className="text-sm font-semibold">Nicht zu Hause</h4>
         {absences.length === 0 && (
-          <p className="text-sm text-zinc-500">In {year} keine Abwesenheit eingetragen.</p>
+          <p className="text-sm text-zinc-500 dark:text-zinc-400">
+            In {year} keine Abwesenheit eingetragen.
+          </p>
         )}
         {absences.map((absence) => (
           <AbsenceRow
@@ -220,7 +224,7 @@ function HouseholdSection({
           />
         ))}
         {absencesInOtherYears > 0 && (
-          <p className="text-xs text-zinc-500">
+          <p className="text-xs text-zinc-500 dark:text-zinc-400">
             + {absencesInOtherYears} {absencesInOtherYears === 1 ? 'Eintrag' : 'Einträge'} in
             anderen Jahren
           </p>
@@ -290,7 +294,7 @@ function AddAbsenceForm({ year, draft, onDraft, onAdd }: AddAbsenceFormProps) {
 
   return (
     <form
-      className="grid grid-cols-[minmax(0,1fr)_auto] gap-2 rounded-lg bg-zinc-50 p-3 ring-1 ring-zinc-200 sm:grid-cols-[minmax(0,1fr)_16rem_auto]"
+      className="grid grid-cols-[minmax(0,1fr)_auto] gap-2 rounded-lg bg-zinc-50 p-3 ring-1 ring-zinc-200 sm:grid-cols-[minmax(0,1fr)_16rem_auto] dark:bg-white/5 dark:ring-white/10"
       onSubmit={(event) => {
         event.preventDefault()
         if (isValid) onAdd()
@@ -319,7 +323,7 @@ function AddAbsenceForm({ year, draft, onDraft, onAdd }: AddAbsenceFormProps) {
         type="submit"
         disabled={!isValid}
         aria-label="Abwesenheit hinzufügen"
-        className="inline-flex size-9 items-center justify-center rounded-md bg-zinc-900 text-white hover:bg-zinc-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-600 disabled:opacity-40 max-sm:col-start-2 max-sm:row-start-1"
+        className="inline-flex size-9 items-center justify-center rounded-md bg-zinc-900 text-white hover:bg-zinc-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-600 disabled:opacity-40 max-sm:col-start-2 max-sm:row-start-1 dark:bg-zinc-600 dark:hover:bg-zinc-500"
       >
         <PlusIcon className="size-4" />
       </button>
@@ -339,7 +343,7 @@ function AddHouseholdForm({ draft, onDraft, onAdd }: AddHouseholdFormProps) {
 
   return (
     <form
-      className="grid gap-2 rounded-lg bg-zinc-50 p-3 ring-1 ring-zinc-200 sm:grid-cols-[minmax(0,1fr)_12rem_auto]"
+      className="grid gap-2 rounded-lg bg-zinc-50 p-3 ring-1 ring-zinc-200 sm:grid-cols-[minmax(0,1fr)_12rem_auto] dark:bg-white/5 dark:ring-white/10"
       onSubmit={(event) => {
         event.preventDefault()
         if (!trimmed) return
@@ -371,7 +375,7 @@ function AddHouseholdForm({ draft, onDraft, onAdd }: AddHouseholdFormProps) {
       <button
         type="submit"
         disabled={!trimmed}
-        className="inline-flex items-center justify-center gap-1 rounded-md bg-zinc-900 px-3 py-2 text-sm font-semibold text-white hover:bg-zinc-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-600 disabled:opacity-40"
+        className="inline-flex items-center justify-center gap-1 rounded-md bg-zinc-900 px-3 py-2 text-sm font-semibold text-white hover:bg-zinc-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-600 disabled:opacity-40 dark:bg-zinc-600 dark:hover:bg-zinc-500"
       >
         <PlusIcon className="size-4" />
         Haushalt hinzufügen

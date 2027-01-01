@@ -27,7 +27,7 @@ export function PollEditor({ poll, updatePoll }: PollEditorProps) {
           updatePoll={updatePoll}
         />
       ))}
-      <div className="rounded-lg bg-white p-4 shadow-xs ring-1 ring-zinc-200">
+      <div className="rounded-lg bg-white p-4 shadow-xs ring-1 ring-zinc-200 dark:bg-zinc-900 dark:ring-white/10">
         <AddFamilyForm poll={poll} defaultYear={defaultYear} updatePoll={updatePoll} />
       </div>
       <ChancenCard poll={poll} updatePoll={updatePoll} />

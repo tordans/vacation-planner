@@ -18,9 +18,9 @@ export function PollStartPage() {
     <div className="mx-auto max-w-2xl space-y-6 px-4 py-6 sm:px-6">
       <title>{`Abstimmung anlegen – ${PRODUCT_NAME}`}</title>
       <PollHeader />
-      <main className="space-y-4 rounded-xl bg-white p-5 shadow-xs ring-1 ring-zinc-200">
+      <main className="space-y-4 rounded-xl bg-white p-5 shadow-xs ring-1 ring-zinc-200 dark:bg-zinc-900 dark:ring-white/10">
         <h1 className="text-xl font-semibold tracking-tight">Neue Abstimmung</h1>
-        <p className="text-sm/6 text-zinc-700">
+        <p className="text-sm/6 text-zinc-700 dark:text-zinc-300">
           Zeiträume mit anderen abgleichen, ohne Plan und ohne Einladungswort. Du legst die
           Abstimmung an und schickst den Link weiter; die anderen tragen ihre Zeiten ein und
           schicken dir den neuen Link zurück.

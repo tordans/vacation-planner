@@ -17,7 +17,10 @@ export function SaveStatus() {
     <span
       role="status"
       title={saved && saveState === 'saved' ? formatSavedFull(saved) : undefined}
-      className={cn('tabular-nums', saveState === 'offline' ? 'font-medium text-red-700' : '')}
+      className={cn(
+        'tabular-nums',
+        saveState === 'offline' ? 'font-medium text-red-700 dark:text-red-400' : '',
+      )}
     >
       {text}
     </span>

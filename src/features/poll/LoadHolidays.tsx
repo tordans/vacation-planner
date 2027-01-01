@@ -62,7 +62,10 @@ export function LoadHolidays({ federalState, defaultYear, onLoad }: LoadHolidays
     >
       <div className="flex flex-wrap items-end gap-2">
         <div className="min-w-48 flex-1">
-          <label htmlFor={`${id}-state`} className="block text-xs font-medium text-zinc-600">
+          <label
+            htmlFor={`${id}-state`}
+            className="block text-xs font-medium text-zinc-600 dark:text-zinc-400"
+          >
             Bundesland
           </label>
           <select
@@ -79,7 +82,10 @@ export function LoadHolidays({ federalState, defaultYear, onLoad }: LoadHolidays
           </select>
         </div>
         <div className="w-24">
-          <label htmlFor={`${id}-year`} className="block text-xs font-medium text-zinc-600">
+          <label
+            htmlFor={`${id}-year`}
+            className="block text-xs font-medium text-zinc-600 dark:text-zinc-400"
+          >
             Jahr
           </label>
           <input
@@ -96,36 +102,36 @@ export function LoadHolidays({ federalState, defaultYear, onLoad }: LoadHolidays
           {mutation.isPending ? 'Wird geladen …' : 'Ferien laden'}
         </button>
       </div>
-      <label className="flex items-center gap-2 text-sm text-zinc-700">
+      <label className="flex items-center gap-2 text-sm text-zinc-700 dark:text-zinc-300">
         <input
           type="checkbox"
           checked={withPublicHolidays}
           onChange={(event) => setWithPublicHolidays(event.target.checked)}
-          className="rounded border-zinc-300 text-sky-700 focus:ring-sky-600"
+          className="rounded border-zinc-300 text-sky-700 focus:ring-sky-600 dark:border-white/15 dark:bg-white/5 dark:checked:border-transparent dark:checked:bg-sky-600 dark:focus:ring-offset-zinc-900"
         />
         Feiertage und Brückentage mit laden
       </label>
       {!yearValid && (
-        <p role="alert" className="text-sm text-red-800">
+        <p role="alert" className="text-sm text-red-800 dark:text-red-300">
           Bitte ein Jahr zwischen {FIRST_YEAR} und {LAST_YEAR} wählen.
         </p>
       )}
       {mutation.isError && (
-        <p role="alert" className="text-sm text-red-800">
+        <p role="alert" className="text-sm text-red-800 dark:text-red-300">
           Ferien konnten nicht geladen werden. Bitte später noch einmal versuchen.
         </p>
       )}
       {clipped && (
-        <p role="status" className="text-sm text-amber-900">
+        <p role="status" className="text-sm text-amber-900 dark:text-amber-200">
           Höchstens {MAX_RANGES_PER_SECTION} Zeiträume je Familie – ein Teil wurde nicht übernommen.
         </p>
       )}
       {empty && (
-        <p role="status" className="text-sm text-amber-900">
+        <p role="status" className="text-sm text-amber-900 dark:text-amber-200">
           Für {year} sind in {federalStateByCode(code).name} noch keine Ferien veröffentlicht.
         </p>
       )}
-      <p className="text-xs text-zinc-500">
+      <p className="text-xs text-zinc-500 dark:text-zinc-400">
         Daten von{' '}
         <a
           className={linkClass}

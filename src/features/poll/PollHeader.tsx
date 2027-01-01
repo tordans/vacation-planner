@@ -7,7 +7,7 @@ export function PollHeader() {
   const router = useRouter()
   return (
     <header className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
-      <p className="text-sm font-semibold tracking-tight text-zinc-700">
+      <p className="text-sm font-semibold tracking-tight text-zinc-700 dark:text-zinc-300">
         <Wordmark claim="none" />
       </p>
       <Link

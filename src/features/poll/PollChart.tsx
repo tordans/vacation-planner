@@ -31,9 +31,9 @@ const LABEL_INSIDE_FROM_PERCENT = 22
 /** Bars starting after this point put their label on the left, so it stays on screen. */
 const LABEL_LEFT_FROM_PERCENT = 55
 
-const WEEKDAY_BACKGROUND = '#ffffff'
-const WEEKEND_BACKGROUND = '#f4f4f5'
-const WEEK_LINE = '#e4e4e7'
+const WEEKDAY_BACKGROUND = 'transparent'
+const WEEKEND_BACKGROUND = 'var(--chart-weekend)'
+const WEEK_LINE = 'var(--chart-line)'
 const WEEKEND_FROM_PERCENT = (5 / 7) * 100
 
 function dayCountText(range: { start: string; end: string }) {
@@ -110,7 +110,7 @@ function Bar({ row, range, layout }: { row: PollRow; range: PollRange; layout: C
       {!isInside && (
         <span
           aria-hidden="true"
-          className="pointer-events-none absolute top-2 text-xs/6 whitespace-nowrap text-zinc-700"
+          className="pointer-events-none absolute top-2 text-xs/6 whitespace-nowrap text-zinc-700 dark:text-zinc-300"
           style={
             outer.left > LABEL_LEFT_FROM_PERCENT
               ? { right: `calc(${100 - outer.left}% + 0.375rem)` }
@@ -126,7 +126,11 @@ function Bar({ row, range, layout }: { row: PollRow; range: PollRange; layout: C
 
 /** A line separates the sections, not the ranges inside one. */
 function rowClass(row: PollRow) {
-  return cn(ROW_HEIGHT, 'border-t', row.firstInSection ? 'border-zinc-200' : 'border-transparent')
+  return cn(
+    ROW_HEIGHT,
+    'border-t',
+    row.firstInSection ? 'border-zinc-200 dark:border-white/10' : 'border-transparent',
+  )
 }
 
 function rowKey(row: PollRow) {
@@ -139,7 +143,12 @@ function Label({ row }: { row: PollRow }) {
       {row.firstInSection && (
         <span
           title={row.section}
-          className={cn('truncate', row.kind === 'chancen' ? 'text-emerald-800' : 'text-zinc-900')}
+          className={cn(
+            'truncate',
+            row.kind === 'chancen'
+              ? 'text-emerald-800 dark:text-emerald-300'
+              : 'text-zinc-900 dark:text-white',
+          )}
         >
           {row.section}
         </span>
@@ -155,7 +164,7 @@ export function PollChart({ rows }: { rows: PollRow[] }) {
 
   if (!layout) {
     return (
-      <p className="rounded-lg bg-white p-4 text-sm text-zinc-600 shadow-xs ring-1 ring-zinc-200">
+      <p className="rounded-lg bg-white p-4 text-sm text-zinc-600 shadow-xs ring-1 ring-zinc-200 dark:bg-zinc-900 dark:text-zinc-400 dark:ring-white/10">
         Noch keine Zeiträume eingetragen.
       </p>
     )
@@ -163,10 +172,15 @@ export function PollChart({ rows }: { rows: PollRow[] }) {
 
   return (
     <figure className="space-y-2">
-      <div className="overflow-x-auto rounded-lg bg-white shadow-xs ring-1 ring-zinc-200">
+      <div className="overflow-x-auto rounded-lg bg-white shadow-xs ring-1 ring-zinc-200 dark:bg-zinc-900 dark:ring-white/10">
         {/* As wide as its content, so the labels stay stuck while the weeks scroll under them. */}
         <div className="flex w-max min-w-full">
-          <div className={cn('sticky left-0 z-20 shrink-0 bg-white pl-3', LABEL_WIDTH)}>
+          <div
+            className={cn(
+              'sticky left-0 z-20 shrink-0 bg-white dark:bg-zinc-900 pl-3',
+              LABEL_WIDTH,
+            )}
+          >
             <div className={HEADER_HEIGHT} />
             {rows.map((row) => (
               <Label key={rowKey(row)} row={row} />
@@ -178,7 +192,7 @@ export function PollChart({ rows }: { rows: PollRow[] }) {
           >
             <div
               aria-hidden="true"
-              className="absolute inset-0"
+              className="absolute inset-0 [--chart-line:var(--color-zinc-200)] [--chart-weekend:var(--color-zinc-100)] dark:[--chart-line:--alpha(white/10%)] dark:[--chart-weekend:--alpha(white/5%)]"
               style={weekBackground(layout.weekCount)}
             />
             {layout.chancen.map((frame) => (
@@ -200,7 +214,7 @@ export function PollChart({ rows }: { rows: PollRow[] }) {
               {layout.months.map((month) => (
                 <span
                   key={month.left}
-                  className="absolute inset-y-0 flex items-center border-l border-zinc-300 pl-1 text-xs font-medium whitespace-nowrap text-zinc-600"
+                  className="absolute inset-y-0 flex items-center border-l border-zinc-300 pl-1 text-xs font-medium whitespace-nowrap text-zinc-600 dark:border-white/15 dark:text-zinc-400"
                   style={{ left: `${month.left}%` }}
                 >
                   {month.label}
@@ -212,7 +226,7 @@ export function PollChart({ rows }: { rows: PollRow[] }) {
                 {row.range ? (
                   <Bar row={row} range={row.range} layout={layout} />
                 ) : (
-                  <span className="absolute inset-y-0 left-2 flex items-center text-xs text-zinc-500">
+                  <span className="absolute inset-y-0 left-2 flex items-center text-xs text-zinc-500 dark:text-zinc-400">
                     Noch kein Zeitraum
                   </span>
                 )}
@@ -221,11 +235,11 @@ export function PollChart({ rows }: { rows: PollRow[] }) {
           </div>
         </div>
       </div>
-      <figcaption className="flex items-center gap-2 text-xs text-zinc-600">
+      <figcaption className="flex items-center gap-2 text-xs text-zinc-600 dark:text-zinc-400">
         <span aria-hidden="true" className="flex h-2 w-8 items-center rounded-sm bg-sky-500/35">
           <span className="mx-auto h-full w-4 rounded-sm bg-sky-500" />
         </span>
-        Heller Rand: angrenzende Wochenenden, die ohne weitere freie Tage dazukommen.
+        Blasser Rand: angrenzende Wochenenden, die ohne weitere freie Tage dazukommen.
       </figcaption>
     </figure>
   )

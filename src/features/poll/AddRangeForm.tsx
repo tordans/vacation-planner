@@ -33,7 +33,10 @@ export function AddRangeForm({ namePlaceholder, full, onAdd }: AddRangeFormProps
     >
       <div className="grid grid-cols-2 items-end gap-2 sm:grid-cols-[1fr_16rem_auto]">
         <div className="col-span-2 sm:col-span-1">
-          <label htmlFor={`${id}-name`} className="block text-xs font-medium text-zinc-600">
+          <label
+            htmlFor={`${id}-name`}
+            className="block text-xs font-medium text-zinc-600 dark:text-zinc-400"
+          >
             Zeitraum
           </label>
           <input
@@ -47,7 +50,7 @@ export function AddRangeForm({ namePlaceholder, full, onAdd }: AddRangeFormProps
         </div>
         <DateRangeField
           label="Von – Bis"
-          labelClassName="text-xs font-medium text-zinc-600"
+          labelClassName="text-xs font-medium text-zinc-600 dark:text-zinc-400"
           className="col-span-2 sm:col-span-1"
           start={draft.start}
           end={draft.end}
@@ -60,7 +63,7 @@ export function AddRangeForm({ namePlaceholder, full, onAdd }: AddRangeFormProps
         </button>
       </div>
       {(full || touched) && problem && (
-        <p role="alert" className="text-xs text-red-800">
+        <p role="alert" className="text-xs text-red-800 dark:text-red-300">
           {problem}
         </p>
       )}

@@ -27,7 +27,7 @@ export function PlanList({ plan, year, calendar, today, onOpen }: PlanListProps)
 
   if (rows.length === 0) {
     return (
-      <p className="rounded-lg bg-white p-4 text-sm text-zinc-600 shadow-xs ring-1 ring-zinc-200">
+      <p className="rounded-lg bg-white p-4 text-sm text-zinc-600 shadow-xs ring-1 ring-zinc-200 dark:bg-zinc-900 dark:text-zinc-400 dark:ring-white/10">
         Für {year} ist noch nichts geplant. Klicke im Kalender auf einen Tag oder auf Ferien, um den
         Zeitraum zu öffnen und dort Zeiten einzuziehen.
       </p>
@@ -35,7 +35,7 @@ export function PlanList({ plan, year, calendar, today, onOpen }: PlanListProps)
   }
 
   return (
-    <ul className="divide-y divide-zinc-100 rounded-lg bg-white shadow-xs ring-1 ring-zinc-200">
+    <ul className="divide-y divide-zinc-100 rounded-lg bg-white shadow-xs ring-1 ring-zinc-200 dark:divide-white/10 dark:bg-zinc-900 dark:ring-white/10">
       {rows.map((row) => {
         const { item } = row
         const length = daysBetween(item.start, item.end) + 1
@@ -51,14 +51,14 @@ export function PlanList({ plan, year, calendar, today, onOpen }: PlanListProps)
             key={item.id}
             className={cn(
               'grid items-center gap-x-4 gap-y-1 px-4 py-3 text-sm sm:grid-cols-[11rem_minmax(0,1fr)_auto]',
-              isDiscarded && 'text-zinc-400',
+              isDiscarded && 'text-zinc-400 dark:text-zinc-500',
               (item.end < today || isDiscarded) &&
                 'opacity-50 transition duration-150 hover:opacity-100 focus-within:opacity-100 motion-reduce:transition-none print:opacity-100',
             )}
           >
-            <span className="text-zinc-700">
+            <span className="text-zinc-700 dark:text-zinc-300">
               <DateRangeDisplay start={item.start} end={item.end} />
-              <span className="block text-xs text-zinc-500">
+              <span className="block text-xs text-zinc-500 dark:text-zinc-400">
                 {length} {length === 1 ? 'Tag' : 'Tage'} ·{' '}
                 <DateDisplay day={item.start} variant="relative" />
               </span>
@@ -73,7 +73,7 @@ export function PlanList({ plan, year, calendar, today, onOpen }: PlanListProps)
                 {stayTitle(item)}
               </span>
               {row.type === 'family' && row.item.isIdea && (
-                <span className="ring-dashed rounded-full px-2 py-0.5 text-xs font-medium text-zinc-600 ring-1 ring-zinc-400">
+                <span className="ring-dashed rounded-full px-2 py-0.5 text-xs font-medium text-zinc-600 ring-1 ring-zinc-400 dark:text-zinc-400 dark:ring-zinc-500">
                   {isDiscarded ? 'Verworfene Idee' : 'Idee'}
                 </span>
               )}
@@ -91,7 +91,7 @@ export function PlanList({ plan, year, calendar, today, onOpen }: PlanListProps)
                     </span>
                   ))
                 ) : item.end < today || row.item.isIdea ? null : (
-                  <span className="rounded-full bg-red-100 px-2 py-0.5 text-xs font-medium text-red-800">
+                  <span className="rounded-full bg-red-100 px-2 py-0.5 text-xs font-medium text-red-800 dark:bg-red-400/15 dark:text-red-300">
                     Betreuung offen
                   </span>
                 )
@@ -105,9 +105,13 @@ export function PlanList({ plan, year, calendar, today, onOpen }: PlanListProps)
                   {parentLabel(plan, row.item.parent)} · eigener Urlaub
                 </span>
               )}
-              {item.note && <span className="truncate text-xs text-zinc-500">{item.note}</span>}
+              {item.note && (
+                <span className="truncate text-xs text-zinc-500 dark:text-zinc-400">
+                  {item.note}
+                </span>
+              )}
               {onLeave.length > 0 && (
-                <span className="text-xs text-zinc-500">
+                <span className="text-xs text-zinc-500 dark:text-zinc-400">
                   {onLeave
                     .map(
                       (role) =>
@@ -120,7 +124,7 @@ export function PlanList({ plan, year, calendar, today, onOpen }: PlanListProps)
             </span>
             <button
               type="button"
-              className="justify-self-start rounded-md px-2 py-1 text-xs font-medium text-sky-700 hover:bg-sky-50 focus-visible:outline-2 focus-visible:outline-sky-600 print:hidden"
+              className="justify-self-start rounded-md px-2 py-1 text-xs font-medium text-sky-700 hover:bg-sky-50 focus-visible:outline-2 focus-visible:outline-sky-600 dark:text-sky-400 dark:hover:bg-sky-400/10 print:hidden"
               onClick={() => onOpen(paddedRange(item))}
             >
               Planen

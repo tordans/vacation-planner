@@ -41,7 +41,7 @@ import { cn } from '@/lib/cn'
 import { daysBetween, isIsoDay, today } from '@/lib/dates'
 
 const secondaryButtonClass =
-  'rounded-md px-3 py-1.5 text-sm font-medium ring-1 ring-zinc-300 ring-inset hover:bg-zinc-50 focus-visible:outline-2 focus-visible:outline-sky-600 disabled:opacity-40'
+  'rounded-md px-3 py-1.5 text-sm font-medium ring-1 ring-zinc-300 dark:ring-white/15 ring-inset hover:bg-zinc-50 dark:hover:bg-white/5 focus-visible:outline-2 focus-visible:outline-sky-600 disabled:opacity-40'
 
 export type Selection = { type: 'family' | 'personal' | 'absence'; id: string }
 
@@ -137,7 +137,7 @@ export function GanttEditor({
       )
     }
     return (
-      <p className="rounded-lg bg-white p-4 text-sm text-zinc-600 shadow-xs ring-1 ring-zinc-200">
+      <p className="rounded-lg bg-white p-4 text-sm text-zinc-600 shadow-xs ring-1 ring-zinc-200 dark:bg-zinc-900 dark:text-zinc-400 dark:ring-white/10">
         Dies ist die Ansicht zum Nachschauen. Ein Klick auf einen Balken zeigt Ort und Notiz.
       </p>
     )
@@ -180,8 +180,9 @@ export function GanttEditor({
     )
   }
   return (
-    <p className="rounded-lg bg-white p-4 text-sm text-zinc-600 shadow-xs ring-1 ring-zinc-200">
-      Ziehe in der Zeile <strong className="font-semibold text-zinc-900">Wo sind wir</strong> einen
+    <p className="rounded-lg bg-white p-4 text-sm text-zinc-600 shadow-xs ring-1 ring-zinc-200 dark:bg-zinc-900 dark:text-zinc-400 dark:ring-white/10">
+      Ziehe in der Zeile{' '}
+      <strong className="font-semibold text-zinc-900 dark:text-white">Wo sind wir</strong> einen
       Zeitraum auf, um ihn zu planen. In den Zeilen der Eltern ziehst du eigenen Urlaub auf. Balken
       lassen sich verschieben und an den Griffen verlängern; ein Klick öffnet die Details. In den
       Zeilen anderer Haushalte trägst du ein, wann sie nicht zu Hause sind.
@@ -198,7 +199,7 @@ type ReadOnlyDetailsProps = {
 
 function ReadOnlyDetails({ title, range, facts, onDeselect }: ReadOnlyDetailsProps) {
   return (
-    <section className="space-y-3 rounded-lg bg-white p-4 shadow-xs ring-1 ring-zinc-200">
+    <section className="space-y-3 rounded-lg bg-white p-4 shadow-xs ring-1 ring-zinc-200 dark:bg-zinc-900 dark:ring-white/10">
       <EditorHeader
         title={title}
         range={range}
@@ -210,7 +211,7 @@ function ReadOnlyDetails({ title, range, facts, onDeselect }: ReadOnlyDetailsPro
           .filter(([, value]) => value.trim() !== '')
           .map(([label, value]) => (
             <div key={label} className="contents">
-              <dt className="font-medium text-zinc-600">{label}</dt>
+              <dt className="font-medium text-zinc-600 dark:text-zinc-400">{label}</dt>
               <dd className="whitespace-pre-wrap">{value}</dd>
             </div>
           ))}
@@ -245,7 +246,7 @@ function EntryEditor({ plan, calendar, entry, onCommit, onDeselect, onSelect }: 
   }
 
   return (
-    <section className="space-y-4 rounded-lg bg-white p-4 shadow-xs ring-1 ring-zinc-200">
+    <section className="space-y-4 rounded-lg bg-white p-4 shadow-xs ring-1 ring-zinc-200 dark:bg-zinc-900 dark:ring-white/10">
       <EditorHeader
         title={
           entry.isDiscarded
@@ -299,14 +300,17 @@ function EntryEditor({ plan, calendar, entry, onCommit, onDeselect, onSelect }: 
                   'rounded-full px-3 py-1.5 text-sm font-medium ring-1 ring-inset focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-600',
                   active
                     ? cn(CARER_STYLES[carer].bar, 'text-white ring-transparent')
-                    : 'bg-white text-zinc-600 ring-zinc-300 hover:bg-zinc-50',
+                    : 'bg-white dark:bg-zinc-900 text-zinc-600 dark:text-zinc-400 ring-zinc-300 dark:ring-white/15 hover:bg-zinc-50 dark:hover:bg-white/5',
                 )}
                 onClick={() => onCommit(toggleCarer(plan, entry.id, carer))}
               >
                 {carerLabel(plan, carer)}
                 {isParentRole(carer) && (
                   <span
-                    className={cn('ml-1.5 text-xs', active ? 'text-white/80' : 'text-zinc-400')}
+                    className={cn(
+                      'ml-1.5 text-xs',
+                      active ? 'text-white/80' : 'text-zinc-400 dark:text-zinc-500',
+                    )}
                   >
                     {rangeCost(plan, carer, entry, calendar)} Urlaubstage
                   </span>
@@ -316,19 +320,19 @@ function EntryEditor({ plan, calendar, entry, onCommit, onDeselect, onSelect }: 
           })}
         </div>
         {entry.isDiscarded && (
-          <p className="mt-2 text-xs text-zinc-600">
+          <p className="mt-2 text-xs text-zinc-600 dark:text-zinc-400">
             Verworfen: Die Idee bleibt grau zur Erinnerung stehen und zählt nirgends mit, auch nicht
             in Abstimmungen.
           </p>
         )}
         {entry.isIdea && !entry.isDiscarded && (
-          <p className="mt-2 text-xs text-zinc-600">
+          <p className="mt-2 text-xs text-zinc-600 dark:text-zinc-400">
             Eine Idee kostet noch keine Urlaubstage und zählt nicht als Betreuung. Die Zahlen
             zeigen, was sie kosten würde.
           </p>
         )}
         {!entry.isIdea && entry.carers.length === 0 && entry.end >= today(now) && (
-          <p className="mt-2 text-xs font-medium text-red-600">
+          <p className="mt-2 text-xs font-medium text-red-600 dark:text-red-400">
             Betreuung ist noch offen. Die Ferientage in diesem Zeitraum gelten als ungeplant.
           </p>
         )}
@@ -348,7 +352,7 @@ function EntryEditor({ plan, calendar, entry, onCommit, onDeselect, onSelect }: 
             <button
               type="button"
               disabled={clashesWithFixed}
-              className="rounded-md bg-zinc-900 px-3 py-1.5 text-sm font-semibold text-white hover:bg-zinc-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-600 disabled:opacity-40"
+              className="rounded-md bg-zinc-900 px-3 py-1.5 text-sm font-semibold text-white hover:bg-zinc-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-600 disabled:opacity-40 dark:bg-zinc-600 dark:hover:bg-zinc-500"
               onClick={() => onCommit(setEntryStatus(plan, entry.id, 'fixed'))}
             >
               Fest einplanen
@@ -388,7 +392,7 @@ function EntryEditor({ plan, calendar, entry, onCommit, onDeselect, onSelect }: 
           }}
         />
         {entry.isIdea && !entry.isDiscarded && clashesWithFixed && (
-          <p className="w-full text-xs text-zinc-600">
+          <p className="w-full text-xs text-zinc-600 dark:text-zinc-400">
             Überschneidet sich mit einem festen Zeitraum. Verschiebe die Idee oder den festen
             Zeitraum, um sie fest einzuplanen.
           </p>
@@ -413,16 +417,16 @@ function LeaveEditor({ plan, calendar, leave, onCommit, onDeselect }: LeaveEdito
   }
 
   return (
-    <section className="space-y-4 rounded-lg bg-white p-4 shadow-xs ring-1 ring-zinc-200">
+    <section className="space-y-4 rounded-lg bg-white p-4 shadow-xs ring-1 ring-zinc-200 dark:bg-zinc-900 dark:ring-white/10">
       <EditorHeader
         title={`Eigener Urlaub ${parentLabel(plan, leave.parent)}`}
         range={leave}
         length={length}
         onDeselect={onDeselect}
       />
-      <p className="text-sm text-zinc-600">
+      <p className="text-sm text-zinc-600 dark:text-zinc-400">
         Kostet {parentLabel(plan, leave.parent)}{' '}
-        <strong className="font-semibold text-zinc-900">
+        <strong className="font-semibold text-zinc-900 dark:text-white">
           {rangeCost(plan, leave.parent, leave, calendar)} Urlaubstage
         </strong>
         . Zählt nicht als Kinderbetreuung.
@@ -487,14 +491,14 @@ function AbsenceEditor({ plan, household, absence, onCommit, onDeselect }: Absen
   }
 
   return (
-    <section className="space-y-4 rounded-lg bg-white p-4 shadow-xs ring-1 ring-zinc-200">
+    <section className="space-y-4 rounded-lg bg-white p-4 shadow-xs ring-1 ring-zinc-200 dark:bg-zinc-900 dark:ring-white/10">
       <EditorHeader
         title={`${name} nicht zu Hause`}
         range={absence}
         length={length}
         onDeselect={onDeselect}
       />
-      <p className="text-sm text-zinc-600">
+      <p className="text-sm text-zinc-600 dark:text-zinc-400">
         Nur zur Information: kostet keine Urlaubstage und braucht keine Betreuung.
       </p>
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -541,14 +545,14 @@ function EditorHeader({ title, range, length, onDeselect }: EditorHeaderProps) {
     <header className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
       <h3 className="text-sm font-semibold">
         {title}
-        <span className="ml-2 font-normal text-zinc-600">
+        <span className="ml-2 font-normal text-zinc-600 dark:text-zinc-400">
           <DateRangeDisplay start={range.start} end={range.end} /> · {length}{' '}
           {length === 1 ? 'Tag' : 'Tage'}
         </span>
       </h3>
       <button
         type="button"
-        className="rounded-md px-2 py-1 text-xs font-medium text-zinc-600 hover:bg-zinc-100 focus-visible:outline-2 focus-visible:outline-sky-600"
+        className="rounded-md px-2 py-1 text-xs font-medium text-zinc-600 hover:bg-zinc-100 focus-visible:outline-2 focus-visible:outline-sky-600 dark:text-zinc-400 dark:hover:bg-white/10"
         onClick={onDeselect}
       >
         Schließen
@@ -593,7 +597,7 @@ function KindField({ kind, onChange }: { kind: StayKind; onChange: (kind: StayKi
               'h-9.5 flex-1 px-3 text-sm font-medium ring-1 ring-inset first:rounded-l-md last:-ml-px last:rounded-r-md focus-visible:z-10 focus-visible:outline-2 focus-visible:outline-sky-600',
               kind === option
                 ? cn(STAY_STYLES[option].bar, 'text-white ring-transparent')
-                : 'bg-white text-zinc-600 ring-zinc-300 hover:bg-zinc-50',
+                : 'bg-white dark:bg-zinc-900 text-zinc-600 dark:text-zinc-400 ring-zinc-300 dark:ring-white/15 hover:bg-zinc-50 dark:hover:bg-white/5',
             )}
             onClick={() => onChange(option)}
           >
@@ -609,7 +613,7 @@ function DeleteButton({ onClick }: { onClick: () => void }) {
   return (
     <button
       type="button"
-      className="inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-sm font-medium text-red-700 ring-1 ring-red-200 ring-inset hover:bg-red-50 focus-visible:outline-2 focus-visible:outline-red-600"
+      className="inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-sm font-medium text-red-700 ring-1 ring-red-200 ring-inset hover:bg-red-50 focus-visible:outline-2 focus-visible:outline-red-600 dark:text-red-400 dark:ring-red-400/20 dark:hover:bg-red-400/10"
       onClick={onClick}
     >
       <TrashIcon className="size-4" />

@@ -20,17 +20,17 @@ export function SettingsDialog({ open, onClose, plan, year, onCommit }: Settings
     <Dialog open={open} onClose={onClose} className="relative z-40">
       <DialogBackdrop
         transition
-        className="fixed inset-0 bg-zinc-950/30 transition duration-150 data-closed:opacity-0"
+        className="fixed inset-0 bg-zinc-950/30 transition duration-150 data-closed:opacity-0 dark:bg-zinc-950/70"
       />
       <div className="fixed inset-0 overflow-y-auto p-4">
         <div className="flex min-h-full items-start justify-center sm:items-center">
           <DialogPanel
             transition
-            className="w-full max-w-2xl space-y-5 rounded-xl bg-white p-6 shadow-xl transition duration-150 data-closed:scale-95 data-closed:opacity-0"
+            className="w-full max-w-2xl space-y-5 rounded-xl bg-white p-6 shadow-xl transition duration-150 data-closed:scale-95 data-closed:opacity-0 dark:bg-zinc-900 dark:ring-1 dark:ring-white/10"
           >
             <div>
               <DialogTitle className="text-lg font-semibold">Einstellungen</DialogTitle>
-              <p className="mt-1 text-sm text-zinc-600">
+              <p className="mt-1 text-sm text-zinc-600 dark:text-zinc-400">
                 Alles hier wird wie der Plan selbst gemeinsam gespeichert.
               </p>
             </div>
@@ -38,7 +38,7 @@ export function SettingsDialog({ open, onClose, plan, year, onCommit }: Settings
             <label className="block text-sm font-medium">
               Bundesland für Ferien und Feiertage
               <select
-                className="mt-1 block w-full rounded-md border-zinc-300 text-sm shadow-xs focus:border-sky-600 focus:ring-sky-600"
+                className="mt-1 block w-full rounded-md border-zinc-300 text-sm shadow-xs focus:border-sky-600 focus:ring-sky-600 dark:border-white/15 dark:bg-white/5 dark:focus:border-sky-500"
                 value={plan.federalState}
                 onChange={(event) => onCommit({ ...plan, federalState: event.target.value })}
               >
@@ -54,7 +54,10 @@ export function SettingsDialog({ open, onClose, plan, year, onCommit }: Settings
               {PARENT_ROLES.map((role) => {
                 const parent = plan.parents[role]
                 return (
-                  <fieldset key={role} className="space-y-3 rounded-lg p-4 ring-1 ring-zinc-200">
+                  <fieldset
+                    key={role}
+                    className="space-y-3 rounded-lg p-4 ring-1 ring-zinc-200 dark:ring-white/10"
+                  >
                     <legend className="flex items-center gap-2 px-1 text-sm font-semibold">
                       <span className={cn('size-2.5 rounded-full', CARER_STYLES[role].dot)} />
                       {PARENT_LABELS[role]}
@@ -83,8 +86,8 @@ export function SettingsDialog({ open, onClose, plan, year, onCommit }: Settings
                               className={cn(
                                 'h-9 flex-1 rounded-md text-xs font-medium ring-1 ring-inset focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-600',
                                 active
-                                  ? 'bg-zinc-900 text-white ring-zinc-900'
-                                  : 'bg-white text-zinc-500 ring-zinc-300 hover:bg-zinc-50',
+                                  ? 'bg-zinc-900 dark:bg-zinc-600 text-white ring-zinc-900 dark:ring-zinc-600'
+                                  : 'bg-white dark:bg-zinc-900 text-zinc-500 dark:text-zinc-400 ring-zinc-300 dark:ring-white/15 hover:bg-zinc-50 dark:hover:bg-white/5',
                               )}
                               onClick={() =>
                                 onCommit(
@@ -131,7 +134,7 @@ export function SettingsDialog({ open, onClose, plan, year, onCommit }: Settings
             <div className="flex justify-end">
               <button
                 type="button"
-                className="rounded-md bg-zinc-900 px-4 py-2 text-sm font-semibold text-white hover:bg-zinc-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-600"
+                className="rounded-md bg-zinc-900 px-4 py-2 text-sm font-semibold text-white hover:bg-zinc-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-600 dark:bg-zinc-600 dark:hover:bg-zinc-500"
                 onClick={onClose}
               >
                 Fertig

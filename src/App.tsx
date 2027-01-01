@@ -56,9 +56,9 @@ function AppGate() {
         <Wordmark />
       </h1>
       {server.load === 'loading' ? (
-        <p className="text-sm text-zinc-600">Gemeinsamer Plan wird geladen …</p>
+        <p className="text-sm text-zinc-600 dark:text-zinc-400">Gemeinsamer Plan wird geladen …</p>
       ) : (
-        <p className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-red-800">
+        <p className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-red-800 dark:text-red-300">
           Der gemeinsame Plan konnte nicht geladen werden. Bitte die Verbindung prüfen.
           <button
             type="button"
@@ -129,16 +129,16 @@ function Planner() {
                 <Wordmark />
               </span>
               {readOnly && (
-                <span className="rounded-full bg-zinc-200 px-2.5 py-0.5 text-xs font-medium tracking-normal text-zinc-700">
+                <span className="rounded-full bg-zinc-200 px-2.5 py-0.5 text-xs font-medium tracking-normal text-zinc-700 dark:bg-white/10 dark:text-zinc-300">
                   Nur ansehen
                 </span>
               )}
             </h1>
-            <p className="mt-0.5 text-sm text-zinc-600">
+            <p className="mt-0.5 text-sm text-zinc-600 dark:text-zinc-400">
               <SaveStatus />
               <button
                 type="button"
-                className="ml-2 text-sky-700 underline underline-offset-2 hover:text-sky-900 print:hidden"
+                className="ml-2 text-sky-700 underline underline-offset-2 hover:text-sky-900 dark:text-sky-400 dark:hover:text-sky-300 print:hidden"
                 onClick={() => showInfoTopic(INFO_TOPICS.keeping)}
               >
                 Wo liegt der Plan?
@@ -147,11 +147,11 @@ function Planner() {
           </div>
 
           <div className="flex flex-wrap items-center gap-2 print:hidden">
-            <div className="flex items-center rounded-md bg-white ring-1 ring-zinc-300">
+            <div className="flex items-center rounded-md bg-white ring-1 ring-zinc-300 dark:bg-zinc-900 dark:ring-white/15">
               <button
                 type="button"
                 aria-label={`Jahr ${year - 1}`}
-                className="flex size-9 items-center justify-center rounded-l-md hover:bg-zinc-50 focus-visible:outline-2 focus-visible:outline-sky-600"
+                className="flex size-9 items-center justify-center rounded-l-md hover:bg-zinc-50 focus-visible:outline-2 focus-visible:outline-sky-600 dark:hover:bg-white/5"
                 onClick={() => view.setYear(year - 1)}
               >
                 <ChevronLeftIcon className="size-5" />
@@ -162,30 +162,32 @@ function Planner() {
               <button
                 type="button"
                 aria-label={`Jahr ${year + 1}`}
-                className="flex size-9 items-center justify-center rounded-r-md hover:bg-zinc-50 focus-visible:outline-2 focus-visible:outline-sky-600"
+                className="flex size-9 items-center justify-center rounded-r-md hover:bg-zinc-50 focus-visible:outline-2 focus-visible:outline-sky-600 dark:hover:bg-white/5"
                 onClick={() => view.setYear(year + 1)}
               >
                 <ChevronRightIcon className="size-5" />
               </button>
             </div>
             {readOnly ? (
-              <span className="px-1 text-sm font-medium text-zinc-700">{federalState.name}</span>
+              <span className="px-1 text-sm font-medium text-zinc-700 dark:text-zinc-300">
+                {federalState.name}
+              </span>
             ) : (
               <button type="button" className={buttonClass} onClick={() => setSettingsOpen(true)}>
-                <Cog6ToothIcon className="size-4 text-zinc-500" />
+                <Cog6ToothIcon className="size-4 text-zinc-500 dark:text-zinc-400" />
                 {federalState.name}
               </button>
             )}
             <button
               type="button"
               aria-pressed={notesOpen}
-              className={cn(buttonClass, notesOpen && 'bg-zinc-100')}
+              className={cn(buttonClass, notesOpen && 'bg-zinc-100 dark:bg-white/10')}
               onClick={() => setNotesOpen(!notesOpen)}
             >
-              <ClipboardDocumentListIcon className="size-4 text-zinc-500" />
+              <ClipboardDocumentListIcon className="size-4 text-zinc-500 dark:text-zinc-400" />
               Notizen
               {openNotes > 0 && (
-                <span className="rounded-full bg-sky-100 px-1.5 text-xs font-semibold text-sky-800 tabular-nums">
+                <span className="rounded-full bg-sky-100 px-1.5 text-xs font-semibold text-sky-800 tabular-nums dark:bg-sky-400/20 dark:text-sky-300">
                   {openNotes}
                 </span>
               )}
@@ -198,7 +200,7 @@ function Planner() {
         <ServerNotices />
 
         {isError && (
-          <p className="flex flex-wrap items-center gap-3 rounded-lg bg-red-50 px-4 py-3 text-sm text-red-900 ring-1 ring-red-200">
+          <p className="flex flex-wrap items-center gap-3 rounded-lg bg-red-50 px-4 py-3 text-sm text-red-900 ring-1 ring-red-200 dark:bg-red-400/10 dark:text-red-200 dark:ring-red-400/20">
             Ferien und Feiertage konnten nicht geladen werden. Urlaubstage werden ohne Feiertage
             berechnet.
             <button type="button" className="font-semibold underline" onClick={refetch}>
@@ -207,13 +209,15 @@ function Planner() {
           </p>
         )}
         {!isError && missingYears.length > 0 && (
-          <p className="rounded-lg bg-amber-50 px-4 py-3 text-sm text-amber-950 ring-1 ring-amber-200">
+          <p className="rounded-lg bg-amber-50 px-4 py-3 text-sm text-amber-950 ring-1 ring-amber-200 dark:bg-amber-400/10 dark:text-amber-200 dark:ring-amber-400/20">
             Für {missingYears.join(', ')} sind in {federalState.name} noch keine Ferien
             veröffentlicht.
           </p>
         )}
         {isPending && (
-          <p className="text-sm text-zinc-500">Ferien und Feiertage werden geladen …</p>
+          <p className="text-sm text-zinc-500 dark:text-zinc-400">
+            Ferien und Feiertage werden geladen …
+          </p>
         )}
 
         <main>

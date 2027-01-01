@@ -23,19 +23,19 @@ export function CreatePlan() {
 
   if (created) {
     return (
-      <section className="space-y-5 rounded-xl bg-white p-5 text-left shadow-xs ring-1 ring-zinc-200">
+      <section className="space-y-5 rounded-xl bg-white p-5 text-left shadow-xs ring-1 ring-zinc-200 dark:bg-zinc-900 dark:ring-white/10">
         <h2 className="text-base font-semibold">Dein Plan ist angelegt</h2>
-        <p className="text-sm/6 text-zinc-700">
+        <p className="text-sm/6 text-zinc-700 dark:text-zinc-300">
           Diese beiden Links siehst du <strong className="font-semibold">nur jetzt</strong>. Wir
           können sie später nicht wieder anzeigen.
         </p>
         <LinkCopy label="Link zum Bearbeiten" planKey={created.editKey} />
-        <p className="-mt-3 text-sm/6 text-zinc-700">
+        <p className="-mt-3 text-sm/6 text-zinc-700 dark:text-zinc-300">
           Speichere ihn sicher, zum Beispiel in einem Passwortmanager. Wer ihn hat, kann alles
           ändern.
         </p>
         <LinkCopy label="Link zum Ansehen" planKey={created.viewKey} />
-        <p className="-mt-3 text-sm/6 text-zinc-700">
+        <p className="-mt-3 text-sm/6 text-zinc-700 dark:text-zinc-300">
           Schick ihn an alle, die den Plan nur ansehen sollen, zum Beispiel die Großeltern.
         </p>
         <button
@@ -53,9 +53,9 @@ export function CreatePlan() {
   const message = failure ?? (mutation.isError ? UNKNOWN_FAILURE_TEXT : null)
 
   return (
-    <section className="space-y-3 rounded-xl bg-white p-5 text-left shadow-xs ring-1 ring-zinc-200">
+    <section className="space-y-3 rounded-xl bg-white p-5 text-left shadow-xs ring-1 ring-zinc-200 dark:bg-zinc-900 dark:ring-white/10">
       <h2 className="text-base font-semibold">Neuen Plan anlegen</h2>
-      <p className="text-sm/6 text-zinc-700">
+      <p className="text-sm/6 text-zinc-700 dark:text-zinc-300">
         Du hast ein Einladungswort von uns bekommen? Dann kannst du einen eigenen Plan anlegen.
       </p>
       <form
@@ -79,11 +79,11 @@ export function CreatePlan() {
             value={invite}
             onChange={(event) => setInvite(event.target.value)}
             aria-invalid={message !== null}
-            className="block w-full rounded-md border-zinc-300 text-sm shadow-xs focus:border-sky-600 focus:ring-sky-600"
+            className="block w-full rounded-md border-zinc-300 text-sm shadow-xs focus:border-sky-600 focus:ring-sky-600 dark:border-white/15 dark:bg-white/5 dark:focus:border-sky-500"
           />
         </div>
         {message && (
-          <p role="alert" className="text-sm text-red-800">
+          <p role="alert" className="text-sm text-red-800 dark:text-red-300">
             {message}
           </p>
         )}

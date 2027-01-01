@@ -7,6 +7,13 @@
   --font-sans--font-feature-settings: 'cv11';
 }
 
+/* Follows the system setting. Screen only: a dark page would waste ink, so print stays light. */
+@custom-variant dark {
+  @media screen and (prefers-color-scheme: dark) {
+    @slot;
+  }
+}
+
 @custom-variant fine-pointer {
   @media (hover: hover) and (pointer: fine) {
     @slot;
@@ -16,17 +23,24 @@
 /* Diagonal hatch for days a parent does not work anyway. */
 @utility bg-hatch {
   /* Dark and light stripe side by side, so the hatch reads on white rows and on coloured bars. */
+  --hatch-light: color-mix(in oklab, white 55%, transparent);
+  @variant dark {
+    --hatch-light: color-mix(in oklab, white 15%, transparent);
+  }
   background-image: repeating-linear-gradient(
     135deg,
     transparent 0 4px,
     color-mix(in oklab, var(--color-zinc-500) 40%, transparent) 4px 5px,
-    color-mix(in oklab, white 55%, transparent) 5px 6.5px
+    var(--hatch-light) 5px 6.5px
   );
 }
 
 html {
   overflow-x: clip;
   color-scheme: light;
+  @variant dark {
+    color-scheme: dark;
+  }
 }
 
 @layer base {
@@ -37,11 +51,16 @@ html {
   label {
     cursor: pointer;
   }
+
+  /* The list of a select does not take over the tinted field colour on Windows. */
+  option {
+    @apply dark:bg-zinc-800 dark:text-white;
+  }
 }
 
 body {
   font-family: var(--font-sans);
-  @apply bg-zinc-100 text-zinc-950 antialiased scheme-light;
+  @apply bg-zinc-100 text-zinc-950 antialiased dark:bg-zinc-950 dark:text-white;
 }
 
 @media print {

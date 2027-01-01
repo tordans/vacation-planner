@@ -8,7 +8,7 @@ import { useKeyState } from './key-store'
 import { RenewKeyDialog } from './RenewKeyDialog'
 
 const menuButtonClass =
-  'block w-full rounded-md px-3 py-2 text-left text-sm font-medium hover:bg-zinc-50 focus-visible:outline-2 focus-visible:outline-sky-600 disabled:cursor-not-allowed disabled:text-zinc-400 disabled:hover:bg-transparent'
+  'block w-full rounded-md px-3 py-2 text-left text-sm font-medium hover:bg-zinc-50 dark:hover:bg-white/5 focus-visible:outline-2 focus-visible:outline-sky-600 disabled:cursor-not-allowed disabled:text-zinc-400 dark:disabled:text-zinc-500 disabled:hover:bg-transparent dark:disabled:hover:bg-transparent'
 
 const LABELS: Record<LinkKind, string> = {
   view: 'Ansicht-Link erneuern',
@@ -30,16 +30,16 @@ export function AccessMenu() {
     <>
       <Popover className="relative">
         <PopoverButton className={buttonClass}>
-          <KeyIcon className="size-4 text-zinc-500" />
+          <KeyIcon className="size-4 text-zinc-500 dark:text-zinc-400" />
           {role === 'edit' ? 'Gemeinsamer Plan' : 'Zugang'}
         </PopoverButton>
         <PopoverPanel
           anchor="bottom end"
-          className="z-30 w-72 space-y-1 rounded-lg bg-white p-2 shadow-lg ring-1 ring-zinc-200 [--anchor-gap:0.25rem]"
+          className="z-30 w-72 space-y-1 rounded-lg bg-white p-2 shadow-lg ring-1 ring-zinc-200 [--anchor-gap:0.25rem] dark:bg-zinc-800 dark:ring-white/10"
         >
           {({ close }) => (
             <>
-              <p className="px-3 pt-1 pb-2 text-xs text-zinc-600">
+              <p className="px-3 pt-1 pb-2 text-xs text-zinc-600 dark:text-zinc-400">
                 {role === 'edit'
                   ? 'Alle mit dem Link zum Bearbeiten sehen und ändern denselben Plan.'
                   : 'Du siehst den gemeinsamen Plan zum Nachschauen.'}
@@ -65,7 +65,7 @@ export function AccessMenu() {
                       {LABELS[which]}
                     </button>
                   ))}
-                  <p className="px-3 pb-2 text-xs text-zinc-600">
+                  <p className="px-3 pb-2 text-xs text-zinc-600 dark:text-zinc-400">
                     Gespeicherte Links lassen sich nicht wieder anzeigen. Wer einen Link verloren
                     hat, erneuert ihn hier; der alte gilt dann nicht mehr.
                   </p>

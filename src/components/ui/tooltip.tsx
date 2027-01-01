@@ -134,7 +134,7 @@ export function Tooltip({ content, children, className }: TooltipProps) {
                 <MotionDiv
                   id={id}
                   role="tooltip"
-                  className="max-w-72 rounded-md bg-zinc-900 px-2.5 py-1.5 text-xs/5 font-medium text-white shadow-lg"
+                  className="max-w-72 rounded-md bg-zinc-900 px-2.5 py-1.5 text-xs/5 font-medium text-white shadow-lg dark:bg-zinc-700 dark:ring-1 dark:ring-white/10"
                   style={{
                     x: align === 'center' ? '-50%' : 0,
                     transformOrigin: placeAbove ? 'bottom' : 'top',

@@ -26,7 +26,7 @@ export function FamilyCard({ family, defaultYear, updatePoll }: FamilyCardProps)
   }
 
   return (
-    <section className="space-y-4 rounded-lg bg-white p-4 shadow-xs ring-1 ring-zinc-200">
+    <section className="space-y-4 rounded-lg bg-white p-4 shadow-xs ring-1 ring-zinc-200 dark:bg-zinc-900 dark:ring-white/10">
       <div className="flex items-center gap-2">
         <input
           aria-label="Name der Familie"
@@ -47,7 +47,7 @@ export function FamilyCard({ family, defaultYear, updatePoll }: FamilyCardProps)
         <button
           type="button"
           aria-label={`Familie ${family.name} entfernen`}
-          className="shrink-0 rounded-md p-2 text-zinc-500 hover:bg-red-50 hover:text-red-800 focus-visible:outline-2 focus-visible:outline-sky-600"
+          className="shrink-0 rounded-md p-2 text-zinc-500 hover:bg-red-50 hover:text-red-800 focus-visible:outline-2 focus-visible:outline-sky-600 dark:text-zinc-400 dark:hover:bg-red-400/10 dark:hover:text-red-300"
           onClick={remove}
         >
           <TrashIcon className="size-4" />
@@ -60,7 +60,7 @@ export function FamilyCard({ family, defaultYear, updatePoll }: FamilyCardProps)
         onAdd={(input) => updatePoll((latest) => addRange(latest, family.name, input))}
       />
       <details open={family.ranges.length === 0} className="group">
-        <summary className="cursor-pointer text-sm font-medium text-sky-700 hover:text-sky-900">
+        <summary className="cursor-pointer text-sm font-medium text-sky-700 hover:text-sky-900 dark:text-sky-400 dark:hover:text-sky-300">
           Schulferien laden
         </summary>
         <div className="mt-3">

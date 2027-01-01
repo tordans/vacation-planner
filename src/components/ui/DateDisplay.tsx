@@ -10,7 +10,7 @@ import {
 import { Tooltip } from './tooltip'
 
 const hintClass =
-  'cursor-help underline decoration-zinc-300 decoration-dotted underline-offset-4 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-600'
+  'cursor-help underline decoration-zinc-300 dark:decoration-zinc-600 decoration-dotted underline-offset-4 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-600'
 
 type DateDisplayProps = {
   day: IsoDay

@@ -32,13 +32,16 @@ export function LeaveAccounts({ plan, year, calendar }: LeaveAccountsProps) {
         const parent = plan.parents[role]
         const scale = Math.max(account.budget, account.planned, 1)
         return (
-          <section key={role} className="rounded-lg bg-white p-4 shadow-xs ring-1 ring-zinc-200">
+          <section
+            key={role}
+            className="rounded-lg bg-white p-4 shadow-xs ring-1 ring-zinc-200 dark:bg-zinc-900 dark:ring-white/10"
+          >
             <header className="flex items-baseline justify-between gap-3">
               <h3 className="flex items-center gap-2 text-sm font-semibold">
                 <span className={cn('size-2.5 rounded-full', CARER_STYLES[role].dot)} />
                 {parentLabel(plan, role)}
               </h3>
-              <p className="text-xs text-zinc-500">
+              <p className="text-xs text-zinc-500 dark:text-zinc-400">
                 arbeitet{' '}
                 {parent.workingDays.length > 0
                   ? parent.workingDays
@@ -52,17 +55,17 @@ export function LeaveAccounts({ plan, year, calendar }: LeaveAccountsProps) {
               <span
                 className={cn(
                   'text-3xl font-semibold tabular-nums',
-                  account.remaining < 0 && 'text-red-600',
+                  account.remaining < 0 && 'text-red-600 dark:text-red-400',
                 )}
               >
                 {account.remaining}
               </span>
-              <span className="text-sm text-zinc-600">
+              <span className="text-sm text-zinc-600 dark:text-zinc-400">
                 von {account.budget} Urlaubstagen {year} übrig
               </span>
             </p>
             <div
-              className="mt-3 flex h-2.5 overflow-hidden rounded-full bg-zinc-100"
+              className="mt-3 flex h-2.5 overflow-hidden rounded-full bg-zinc-100 dark:bg-white/10"
               role="img"
               aria-label={`${account.planned} von ${account.budget} Urlaubstagen verplant`}
             >
@@ -77,7 +80,7 @@ export function LeaveAccounts({ plan, year, calendar }: LeaveAccountsProps) {
             <dl className="mt-3 grid grid-cols-3 gap-2 text-xs">
               {CATEGORIES.map((category) => (
                 <div key={category}>
-                  <dt className="flex items-center gap-1.5 text-zinc-600">
+                  <dt className="flex items-center gap-1.5 text-zinc-600 dark:text-zinc-400">
                     <span className={cn('size-2 shrink-0 rounded-full', CATEGORY_BAR[category])} />
                     {LEAVE_CATEGORY_LABELS[category]}
                   </dt>
@@ -86,7 +89,7 @@ export function LeaveAccounts({ plan, year, calendar }: LeaveAccountsProps) {
               ))}
             </dl>
             {account.remaining < 0 && (
-              <p className="mt-3 text-xs font-medium text-red-600">
+              <p className="mt-3 text-xs font-medium text-red-600 dark:text-red-400">
                 {account.remaining === -1 ? '1 Tag' : `${-account.remaining} Tage`} mehr verplant
                 als vorhanden.
               </p>

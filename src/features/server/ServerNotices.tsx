@@ -10,7 +10,7 @@ export function ServerNotices() {
   return (
     <p
       role="status"
-      className="flex flex-wrap items-center gap-x-4 gap-y-2 rounded-lg bg-amber-50 px-4 py-3 text-sm text-amber-950 ring-1 ring-amber-200 print:hidden"
+      className="flex flex-wrap items-center gap-x-4 gap-y-2 rounded-lg bg-amber-50 px-4 py-3 text-sm text-amber-950 ring-1 ring-amber-200 dark:bg-amber-400/10 dark:text-amber-200 dark:ring-amber-400/20 print:hidden"
     >
       <span>Inzwischen von jemand anderem geändert. Du siehst jetzt den neuen Stand.</span>
       <button type="button" className={linkButtonClass} onClick={server.overwriteWithMine}>

@@ -19,7 +19,7 @@ export function DraftInput({ value, onCommit, className, ...props }: DraftInputP
     <input
       {...props}
       className={cn(
-        'block w-full rounded-md border-zinc-300 text-sm shadow-xs focus:border-sky-600 focus:ring-sky-600',
+        'block w-full rounded-md border-zinc-300 dark:border-white/15 text-sm shadow-xs focus:border-sky-600 dark:bg-white/5 dark:focus:border-sky-500 focus:ring-sky-600',
         className,
       )}
       value={draft ?? value}

@@ -47,11 +47,12 @@ export function GanttBar({
       aria-label={ariaLabel}
       aria-pressed={isSelected}
       className={cn(
-        'group/bar absolute inset-y-1.5 z-10 touch-none rounded-md text-xs font-medium text-white shadow-sm outline-none select-none focus-visible:ring-2 focus-visible:ring-zinc-900 focus-visible:ring-offset-1',
+        'group/bar absolute inset-y-1.5 z-10 touch-none rounded-md text-xs font-medium text-white shadow-sm outline-none select-none focus-visible:ring-2 focus-visible:ring-zinc-900 dark:focus-visible:ring-white focus-visible:ring-offset-1 dark:ring-offset-zinc-900',
         readOnly ? 'cursor-pointer' : 'cursor-grab active:cursor-grabbing',
         box.clippedStart && 'rounded-l-none',
         box.clippedEnd && 'rounded-r-none',
-        isSelected && 'ring-2 ring-zinc-900 ring-offset-1',
+        isSelected &&
+          'ring-2 ring-zinc-900 dark:ring-white ring-offset-1 dark:ring-offset-zinc-900',
         className,
       )}
       initial={false}

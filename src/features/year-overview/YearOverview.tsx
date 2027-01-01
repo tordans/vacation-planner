@@ -63,13 +63,13 @@ export function YearOverview({
                 type="button"
                 aria-pressed={showOthers}
                 onClick={() => onShowOthers(!showOthers)}
-                className="flex items-center gap-2 rounded-md px-1 py-0.5 text-xs font-medium text-zinc-700 hover:bg-zinc-100 focus-visible:outline-2 focus-visible:outline-sky-600 print:hidden"
+                className="flex items-center gap-2 rounded-md px-1 py-0.5 text-xs font-medium text-zinc-700 hover:bg-zinc-100 focus-visible:outline-2 focus-visible:outline-sky-600 dark:text-zinc-300 dark:hover:bg-white/10 print:hidden"
               >
                 <span
                   aria-hidden
                   className={cn(
                     'relative inline-flex h-4 w-7 shrink-0 rounded-full transition-colors duration-150 motion-reduce:transition-none',
-                    showOthers ? 'bg-sky-600' : 'bg-zinc-300',
+                    showOthers ? 'bg-sky-600' : 'bg-zinc-300 dark:bg-zinc-600',
                   )}
                 >
                   <span
@@ -138,12 +138,14 @@ export function YearOverview({
 
 function Legend({ plan, households }: { plan: Plan; households: Household[] }) {
   return (
-    <ul className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-zinc-600">
+    <ul className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-zinc-600 dark:text-zinc-400">
       <li className="flex items-center gap-1.5">
-        <span className="size-3 rounded-sm bg-amber-100 ring-1 ring-amber-300" /> Ferien
+        <span className="size-3 rounded-sm bg-amber-100 ring-1 ring-amber-300 dark:bg-amber-400/20 dark:ring-amber-400/40" />{' '}
+        Ferien
       </li>
       <li className="flex items-center gap-1.5">
-        <span className="size-3 rounded-sm bg-rose-200 ring-1 ring-rose-300" /> Feiertag
+        <span className="size-3 rounded-sm bg-rose-200 ring-1 ring-rose-300 dark:bg-rose-400/35 dark:ring-rose-400/40" />{' '}
+        Feiertag
       </li>
       <li className="flex items-center gap-1.5">
         <span className="size-3 rounded-sm outline-2 -outline-offset-2 outline-orange-500 outline-dashed" />{' '}
@@ -167,10 +169,12 @@ function Legend({ plan, households }: { plan: Plan; households: Household[] }) {
       {households.length > 0 && (
         <>
           <li className="flex items-center gap-1.5">
-            <span className="h-0.5 w-4 rounded-full bg-zinc-400" /> Ferien anderer Haushalte
+            <span className="h-0.5 w-4 rounded-full bg-zinc-400 dark:bg-zinc-500" /> Ferien anderer
+            Haushalte
           </li>
           <li className="flex items-center gap-1.5">
-            <span className="h-1 w-4 rounded-full bg-zinc-700" /> Andere Haushalte nicht zu Hause
+            <span className="h-1 w-4 rounded-full bg-zinc-700 dark:bg-zinc-300" /> Andere Haushalte
+            nicht zu Hause
           </li>
         </>
       )}

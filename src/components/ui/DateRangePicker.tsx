@@ -92,10 +92,10 @@ export default function DateRangePickerField({
         {label && <Label className={cn('block', labelClassName)}>{label}</Label>}
         <Group
           className={cn(
-            'flex h-9 w-full min-w-0 items-center rounded-md border border-zinc-300 bg-white pl-2.5 text-sm shadow-xs',
-            'data-focus-within:border-sky-600 data-focus-within:ring-1 data-focus-within:ring-sky-600',
-            'data-disabled:bg-zinc-50 data-disabled:text-zinc-400',
-            'data-invalid:border-red-500',
+            'flex h-9 w-full min-w-0 items-center rounded-md border border-zinc-300 dark:border-white/15 bg-white dark:bg-white/5 pl-2.5 text-sm shadow-xs',
+            'data-focus-within:border-sky-600 dark:data-focus-within:border-sky-500 data-focus-within:ring-1 data-focus-within:ring-sky-600',
+            'data-disabled:bg-zinc-50 dark:data-disabled:bg-white/2.5 data-disabled:text-zinc-400 dark:data-disabled:text-zinc-500',
+            'data-invalid:border-red-500 dark:data-invalid:border-red-500',
             label && 'mt-1',
           )}
         >
@@ -103,20 +103,20 @@ export default function DateRangePickerField({
             <DateInput slot="start" className="flex">
               {(segment) => <Segment segment={segment} />}
             </DateInput>
-            <span aria-hidden="true" className="px-1.5 text-zinc-400">
+            <span aria-hidden="true" className="px-1.5 text-zinc-400 dark:text-zinc-500">
               –
             </span>
             <DateInput slot="end" className="flex">
               {(segment) => <Segment segment={segment} />}
             </DateInput>
           </div>
-          <Button className="flex h-full shrink-0 items-center rounded-r-md px-2 text-zinc-500 outline-none hover:bg-zinc-50 hover:text-zinc-900 data-focus-visible:outline-2 data-focus-visible:outline-sky-600">
+          <Button className="flex h-full shrink-0 items-center rounded-r-md px-2 text-zinc-500 outline-none hover:bg-zinc-50 hover:text-zinc-900 data-focus-visible:outline-2 data-focus-visible:outline-sky-600 dark:text-zinc-400 dark:hover:bg-white/5 dark:hover:text-white">
             <CalendarDaysIcon className="size-4" />
           </Button>
         </Group>
         <Popover
           placement="bottom end"
-          className="z-50 rounded-lg bg-white p-3 shadow-lg ring-1 ring-zinc-200 outline-none"
+          className="z-50 rounded-lg bg-white p-3 shadow-lg ring-1 ring-zinc-200 outline-none dark:bg-zinc-800 dark:ring-white/10"
         >
           <Dialog className="outline-none">
             <RangeCalendar className="w-64">
@@ -132,7 +132,7 @@ export default function DateRangePickerField({
               <CalendarGrid className="w-full border-collapse">
                 <CalendarGridHeader>
                   {(day) => (
-                    <CalendarHeaderCell className="pb-1 text-xs font-medium text-zinc-500">
+                    <CalendarHeaderCell className="pb-1 text-xs font-medium text-zinc-500 dark:text-zinc-400">
                       {day}
                     </CalendarHeaderCell>
                   )}
@@ -144,11 +144,11 @@ export default function DateRangePickerField({
                       className={cn(
                         'flex h-8 items-center justify-center text-sm tabular-nums outline-none',
                         'data-outside-month:invisible',
-                        'data-disabled:text-zinc-300',
-                        'data-selected:bg-sky-100 data-selected:text-sky-950',
-                        'data-selection-start:rounded-l-md data-selection-start:bg-sky-700 data-selection-start:text-white',
-                        'data-selection-end:rounded-r-md data-selection-end:bg-sky-700 data-selection-end:text-white',
-                        'cursor-default rounded-none hover:bg-zinc-100 data-selected:hover:bg-sky-200',
+                        'data-disabled:text-zinc-300 dark:data-disabled:text-zinc-600',
+                        'data-selected:bg-sky-100 dark:data-selected:bg-sky-400/20 data-selected:text-sky-950 dark:data-selected:text-sky-200',
+                        'data-selection-start:rounded-l-md data-selection-start:bg-sky-700 dark:data-selection-start:bg-sky-700 data-selection-start:text-white dark:data-selection-start:text-white',
+                        'data-selection-end:rounded-r-md data-selection-end:bg-sky-700 dark:data-selection-end:bg-sky-700 data-selection-end:text-white dark:data-selection-end:text-white',
+                        'cursor-default rounded-none hover:bg-zinc-100 dark:hover:bg-white/10 data-selected:hover:bg-sky-200 dark:data-selected:hover:bg-sky-400/30',
                         'data-focus-visible:outline-2 data-focus-visible:-outline-offset-2 data-focus-visible:outline-sky-600',
                       )}
                     />
@@ -164,7 +164,7 @@ export default function DateRangePickerField({
 }
 
 const navButtonClass =
-  'flex size-8 items-center justify-center rounded-md text-zinc-600 outline-none hover:bg-zinc-100 data-disabled:opacity-30 data-focus-visible:outline-2 data-focus-visible:outline-sky-600'
+  'flex size-8 items-center justify-center rounded-md text-zinc-600 dark:text-zinc-400 outline-none hover:bg-zinc-100 dark:hover:bg-white/10 data-disabled:opacity-30 data-focus-visible:outline-2 data-focus-visible:outline-sky-600'
 
 function Segment({ segment }: { segment: Parameters<typeof DateSegment>[0]['segment'] }) {
   return (
@@ -172,8 +172,8 @@ function Segment({ segment }: { segment: Parameters<typeof DateSegment>[0]['segm
       segment={segment}
       className={cn(
         'rounded-sm px-px tabular-nums outline-none',
-        'data-placeholder:text-zinc-400 data-[type=literal]:px-0',
-        'data-focused:bg-sky-700 data-focused:text-white',
+        'data-placeholder:text-zinc-400 dark:data-placeholder:text-zinc-500 data-[type=literal]:px-0',
+        'data-focused:bg-sky-700 data-focused:text-white dark:data-focused:text-white',
       )}
     />
   )

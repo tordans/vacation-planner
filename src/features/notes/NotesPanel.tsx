@@ -30,16 +30,16 @@ export function NotesPanel({ plan, onCommit, readOnly, onClose }: NotesPanelProp
   return (
     <aside
       aria-labelledby="notes-title"
-      className="flex h-full flex-col bg-white shadow-xl ring-1 ring-zinc-200 lg:shadow-none"
+      className="flex h-full flex-col bg-white shadow-xl ring-1 ring-zinc-200 lg:shadow-none dark:bg-zinc-900 dark:ring-white/10"
     >
-      <div className="flex items-center justify-between gap-3 border-b border-zinc-200 px-4 py-3">
+      <div className="flex items-center justify-between gap-3 border-b border-zinc-200 px-4 py-3 dark:border-white/10">
         <h2 id="notes-title" className="text-base font-semibold">
           Notizen
         </h2>
         <button
           type="button"
           aria-label="Notizen schließen"
-          className="rounded-md p-1.5 text-zinc-500 hover:bg-zinc-100 hover:text-zinc-900 focus-visible:outline-2 focus-visible:outline-sky-600"
+          className="rounded-md p-1.5 text-zinc-500 hover:bg-zinc-100 hover:text-zinc-900 focus-visible:outline-2 focus-visible:outline-sky-600 dark:text-zinc-400 dark:hover:bg-white/10 dark:hover:text-white"
           onClick={onClose}
         >
           <XMarkIcon className="size-5" />
@@ -58,7 +58,7 @@ export function NotesPanel({ plan, onCommit, readOnly, onClose }: NotesPanelProp
         )}
 
         {plan.notes.length === 0 && (
-          <p className="text-sm text-zinc-600">
+          <p className="text-sm text-zinc-600 dark:text-zinc-400">
             Noch keine Notizen. Halte hier Ideen und Erledigungen fest, z. B. „Ferienbetreuung
             anmelden“ mit Link zur Anmeldung.
           </p>
@@ -82,7 +82,7 @@ export function NotesPanel({ plan, onCommit, readOnly, onClose }: NotesPanelProp
 
         {done.length > 0 && (
           <details className="group" open={open.length === 0}>
-            <summary className="cursor-pointer text-sm font-medium text-zinc-600 select-none hover:text-zinc-900">
+            <summary className="cursor-pointer text-sm font-medium text-zinc-600 select-none hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white">
               Erledigt ({done.length})
             </summary>
             <ul className="mt-2 space-y-2">
@@ -163,20 +163,21 @@ function NoteItem({ note, plan, onCommit, readOnly, isEditing, onEdit }: NoteIte
   }
 
   return (
-    <li className="group flex gap-3 rounded-md px-2 py-2 hover:bg-zinc-50">
+    <li className="group flex gap-3 rounded-md px-2 py-2 hover:bg-zinc-50 dark:hover:bg-white/5">
       <input
         type="checkbox"
         aria-label={note.done ? `${note.title} wieder öffnen` : `${note.title} erledigt`}
         checked={note.done}
         disabled={readOnly}
         onChange={() => onCommit(updateNote(plan, note.id, { done: !note.done }))}
-        className="mt-0.5 size-4 shrink-0 rounded border-zinc-300 text-sky-700 focus:ring-sky-600"
+        className="mt-0.5 size-4 shrink-0 rounded border-zinc-300 text-sky-700 focus:ring-sky-600 dark:border-white/15 dark:bg-white/5 dark:checked:border-transparent dark:checked:bg-sky-600 dark:focus:ring-offset-zinc-900"
       />
       <div className="min-w-0 flex-1">
         <p
           className={cn(
             'text-sm font-medium break-words',
-            note.done && 'text-zinc-500 line-through decoration-zinc-400',
+            note.done &&
+              'text-zinc-500 dark:text-zinc-400 line-through decoration-zinc-400 dark:decoration-zinc-500',
           )}
         >
           {note.title}
@@ -185,7 +186,7 @@ function NoteItem({ note, plan, onCommit, readOnly, isEditing, onEdit }: NoteIte
           <p
             className={cn(
               'mt-0.5 text-sm break-words whitespace-pre-wrap',
-              note.done ? 'text-zinc-400' : 'text-zinc-600',
+              note.done ? 'text-zinc-400 dark:text-zinc-500' : 'text-zinc-600 dark:text-zinc-400',
             )}
           >
             <NoteText text={note.text} />
@@ -196,7 +197,7 @@ function NoteItem({ note, plan, onCommit, readOnly, isEditing, onEdit }: NoteIte
         <button
           type="button"
           aria-label={`${note.title} bearbeiten`}
-          className="self-start rounded-md p-1 text-zinc-400 hover:bg-zinc-100 hover:text-zinc-900 focus-visible:outline-2 focus-visible:outline-sky-600"
+          className="self-start rounded-md p-1 text-zinc-400 hover:bg-zinc-100 hover:text-zinc-900 focus-visible:outline-2 focus-visible:outline-sky-600 dark:text-zinc-500 dark:hover:bg-white/10 dark:hover:text-white"
           onClick={() => onEdit(true)}
         >
           <PencilSquareIcon className="size-4" />
@@ -214,7 +215,7 @@ function NoteText({ text }: { text: string }) {
         href={part.href}
         target="_blank"
         rel="noopener noreferrer"
-        className="font-medium text-sky-700 underline underline-offset-2 hover:text-sky-900"
+        className="font-medium text-sky-700 underline underline-offset-2 hover:text-sky-900 dark:text-sky-400 dark:hover:text-sky-300"
       >
         {part.text}
       </a>
@@ -236,7 +237,7 @@ function NoteForm({ note, onSave, onCancel, onDelete }: NoteFormProps) {
   const [text, setText] = useState(note.text)
   return (
     <form
-      className="space-y-2 rounded-md bg-zinc-50 p-3 ring-1 ring-zinc-200"
+      className="space-y-2 rounded-md bg-zinc-50 p-3 ring-1 ring-zinc-200 dark:bg-white/5 dark:ring-white/10"
       onSubmit={(event) => {
         event.preventDefault()
         if (!title.trim()) return
@@ -246,7 +247,7 @@ function NoteForm({ note, onSave, onCancel, onDelete }: NoteFormProps) {
         if (event.key === 'Escape') onCancel()
       }}
     >
-      <label className="block text-xs font-medium text-zinc-700">
+      <label className="block text-xs font-medium text-zinc-700 dark:text-zinc-300">
         Titel
         <input
           autoFocus
@@ -256,7 +257,7 @@ function NoteForm({ note, onSave, onCancel, onDelete }: NoteFormProps) {
           className={cn(inputClass, 'mt-1')}
         />
       </label>
-      <label className="block text-xs font-medium text-zinc-700">
+      <label className="block text-xs font-medium text-zinc-700 dark:text-zinc-300">
         Beschreibung
         <textarea
           rows={4}
@@ -266,7 +267,7 @@ function NoteForm({ note, onSave, onCancel, onDelete }: NoteFormProps) {
           className={cn(inputClass, 'mt-1')}
         />
       </label>
-      <p className="text-xs text-zinc-500">
+      <p className="text-xs text-zinc-500 dark:text-zinc-400">
         Links als <code>[Text](https://…)</code> oder einfach die Adresse einfügen.
       </p>
       <div className="flex items-center gap-2">
@@ -275,7 +276,7 @@ function NoteForm({ note, onSave, onCancel, onDelete }: NoteFormProps) {
         </button>
         <button
           type="button"
-          className="h-9 rounded-md px-3 text-sm font-medium text-zinc-700 hover:bg-zinc-200"
+          className="h-9 rounded-md px-3 text-sm font-medium text-zinc-700 hover:bg-zinc-200 dark:text-zinc-300 dark:hover:bg-white/15"
           onClick={onCancel}
         >
           Abbrechen
@@ -283,7 +284,7 @@ function NoteForm({ note, onSave, onCancel, onDelete }: NoteFormProps) {
         <button
           type="button"
           aria-label="Notiz löschen"
-          className="ml-auto rounded-md p-2 text-zinc-500 hover:bg-red-50 hover:text-red-800 focus-visible:outline-2 focus-visible:outline-sky-600"
+          className="ml-auto rounded-md p-2 text-zinc-500 hover:bg-red-50 hover:text-red-800 focus-visible:outline-2 focus-visible:outline-sky-600 dark:text-zinc-400 dark:hover:bg-red-400/10 dark:hover:text-red-300"
           onClick={onDelete}
         >
           <TrashIcon className="size-4" />

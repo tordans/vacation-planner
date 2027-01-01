@@ -72,7 +72,7 @@ export function RenewKeyDialog({ which, planKey, onClose }: RenewKeyDialogProps)
     <Modal open={which !== null} onClose={close} title={renewed ? 'Neuer Link' : text.title}>
       {renewed ? (
         <>
-          <p className="text-sm/6 text-zinc-700">
+          <p className="text-sm/6 text-zinc-700 dark:text-zinc-300">
             Den neuen Link siehst du <strong className="font-semibold">nur jetzt</strong>.{' '}
             {text.hint}
           </p>
@@ -85,9 +85,9 @@ export function RenewKeyDialog({ which, planKey, onClose }: RenewKeyDialogProps)
         </>
       ) : (
         <>
-          <p className="text-sm/6 text-zinc-700">{text.warning}</p>
+          <p className="text-sm/6 text-zinc-700 dark:text-zinc-300">{text.warning}</p>
           {mutation.isError && (
-            <p role="alert" className="text-sm text-red-800">
+            <p role="alert" className="text-sm text-red-800 dark:text-red-300">
               Der Link konnte nicht erneuert werden. Bitte die Verbindung prüfen und noch einmal
               versuchen.
             </p>

@@ -31,7 +31,7 @@ function Section({ title, children }: { title: string; children: React.ReactNode
 function PrivacyDialog({ open, onClose }: { open: boolean; onClose: () => void }) {
   return (
     <Modal open={open} onClose={onClose} title="Datenschutz" size="lg">
-      <div className="space-y-4 text-sm/6 text-zinc-700">
+      <div className="space-y-4 text-sm/6 text-zinc-700 dark:text-zinc-300">
         <p>
           vacation.ingsparks.de ist ein privates, nicht kommerzielles Projekt von Tobias Jordans. Es
           gibt keine Konten, keine Cookies, kein Tracking und keine Werbung. Schriften und Code
@@ -40,10 +40,10 @@ function PrivacyDialog({ open, onClose }: { open: boolean; onClose: () => void }
         <Section title="Was auf dem Server liegt">
           <p>
             Dein Plan liegt auf unserem Webspace bei all-inkl.com in Deutschland,{' '}
-            <strong className="font-semibold text-zinc-900">unverschlüsselt</strong> in einer
-            Datenbank: Namen (falls du sie einträgst), Termine, Orte, Notizen, Urlaubstage. Lesen
-            kann ihn, wer einen deiner Links hat, außerdem der Betreiber und der Hoster. Die Links
-            selbst speichert der Server nur als Fingerabdruck (SHA-256).
+            <strong className="font-semibold text-zinc-900 dark:text-white">unverschlüsselt</strong>{' '}
+            in einer Datenbank: Namen (falls du sie einträgst), Termine, Orte, Notizen, Urlaubstage.
+            Lesen kann ihn, wer einen deiner Links hat, außerdem der Betreiber und der Hoster. Die
+            Links selbst speichert der Server nur als Fingerabdruck (SHA-256).
           </p>
         </Section>
         <Section title="Kalender-Link">
@@ -88,9 +88,9 @@ function PrivacyDialog({ open, onClose }: { open: boolean; onClose: () => void }
         </Section>
         <Section title="Externe Dienste">
           <p>
-            <strong className="font-semibold text-zinc-900">all-inkl.com</strong> (Neue Medien
-            Münnich, Deutschland) hostet diese Seite und den Plan und verarbeitet dabei technische
-            Zugriffsdaten wie deine IP-Adresse. Siehe{' '}
+            <strong className="font-semibold text-zinc-900 dark:text-white">all-inkl.com</strong>{' '}
+            (Neue Medien Münnich, Deutschland) hostet diese Seite und den Plan und verarbeitet dabei
+            technische Zugriffsdaten wie deine IP-Adresse. Siehe{' '}
             <a
               className={linkClass}
               href="https://all-inkl.com/datenschutzinformationen"
@@ -102,9 +102,11 @@ function PrivacyDialog({ open, onClose }: { open: boolean; onClose: () => void }
             .
           </p>
           <p>
-            <strong className="font-semibold text-zinc-900">www.mehr-schulferien.de</strong> ist der
-            einzige Dienst, den dein Browser selbst aufruft: Ferien und Feiertage. Dort sind deine
-            IP-Adresse sowie Bundesland und Jahr sichtbar, nichts aus deinem Plan. Siehe{' '}
+            <strong className="font-semibold text-zinc-900 dark:text-white">
+              www.mehr-schulferien.de
+            </strong>{' '}
+            ist der einzige Dienst, den dein Browser selbst aufruft: Ferien und Feiertage. Dort sind
+            deine IP-Adresse sowie Bundesland und Jahr sichtbar, nichts aus deinem Plan. Siehe{' '}
             <a
               className={linkClass}
               href="https://www.mehr-schulferien.de/impressum"

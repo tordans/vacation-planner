@@ -6,7 +6,10 @@ export function Wordmark({ claim = 'inline' }: { claim?: 'inline' | 'none' }) {
     <>
       {PRODUCT_NAME}
       {claim === 'inline' && (
-        <span className="hidden font-normal text-zinc-600 md:inline"> – {PRODUCT_CLAIM}</span>
+        <span className="hidden font-normal text-zinc-600 md:inline dark:text-zinc-400">
+          {' '}
+          – {PRODUCT_CLAIM}
+        </span>
       )}
     </>
   )

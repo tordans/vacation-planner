@@ -35,13 +35,15 @@ function Topic({ id, title, children }: TopicProps) {
   return (
     <details
       id={id}
-      className="group scroll-mt-6 rounded-lg bg-white shadow-xs ring-1 ring-zinc-200 open:ring-zinc-300 print:hidden"
+      className="group scroll-mt-6 rounded-lg bg-white shadow-xs ring-1 ring-zinc-200 open:ring-zinc-300 dark:bg-zinc-900 dark:ring-white/10 dark:open:ring-white/20 print:hidden"
     >
-      <summary className="flex cursor-pointer list-none items-center justify-between gap-3 rounded-lg px-4 py-3 text-sm font-semibold outline-none select-none hover:bg-zinc-50 focus-visible:outline-2 focus-visible:outline-sky-600 [&::-webkit-details-marker]:hidden">
+      <summary className="flex cursor-pointer list-none items-center justify-between gap-3 rounded-lg px-4 py-3 text-sm font-semibold outline-none select-none hover:bg-zinc-50 focus-visible:outline-2 focus-visible:outline-sky-600 dark:hover:bg-white/5 [&::-webkit-details-marker]:hidden">
         {title}
-        <ChevronDownIcon className="size-5 shrink-0 text-zinc-400 transition-transform duration-150 group-open:rotate-180 motion-reduce:transition-none" />
+        <ChevronDownIcon className="size-5 shrink-0 text-zinc-400 transition-transform duration-150 group-open:rotate-180 motion-reduce:transition-none dark:text-zinc-500" />
       </summary>
-      <div className="space-y-3 px-4 pb-4 text-sm/6 text-zinc-700">{children}</div>
+      <div className="space-y-3 px-4 pb-4 text-sm/6 text-zinc-700 dark:text-zinc-300">
+        {children}
+      </div>
     </details>
   )
 }
@@ -49,7 +51,7 @@ function Topic({ id, title, children }: TopicProps) {
 /** Explanations about data, saving and counting, as collapsible topics in two columns. */
 export function InfoFooter() {
   return (
-    <footer className="space-y-4 border-t border-zinc-200 pt-6">
+    <footer className="space-y-4 border-t border-zinc-200 pt-6 dark:border-white/10">
       <h2 className="text-base font-semibold">Gut zu wissen</h2>
       <div className="grid items-start gap-3 lg:grid-cols-2">
         <div className="space-y-3">
@@ -71,51 +73,65 @@ export function InfoFooter() {
           <Topic title="Wer kann den Plan sehen und ändern?">
             <p>
               Jeder Plan hat zwei Links.{' '}
-              <strong className="font-semibold text-zinc-900">Der Link zum Bearbeiten</strong> zeigt
-              und ändert alles, auch die Links erneuern. Der{' '}
-              <strong className="font-semibold text-zinc-900">Link zum Ansehen</strong> zeigt alles,
-              auch Notizen und Urlaubskonten, und kann nichts ändern. Teile die Links nur mit
-              Menschen, die den Plan sehen sollen. Einen Plan ohne Link kann niemand öffnen.
+              <strong className="font-semibold text-zinc-900 dark:text-white">
+                Der Link zum Bearbeiten
+              </strong>{' '}
+              zeigt und ändert alles, auch die Links erneuern. Der{' '}
+              <strong className="font-semibold text-zinc-900 dark:text-white">
+                Link zum Ansehen
+              </strong>{' '}
+              zeigt alles, auch Notizen und Urlaubskonten, und kann nichts ändern. Teile die Links
+              nur mit Menschen, die den Plan sehen sollen. Einen Plan ohne Link kann niemand öffnen.
             </p>
             <p>
-              <strong className="font-semibold text-zinc-900">Links erneuern:</strong> Im Menü
-              „Gemeinsamer Plan“ erzeugst du einen neuen Link zum Ansehen oder zum Bearbeiten. Der
-              alte gilt dann sofort nicht mehr; wer ihn öffnet, sieht „Dieser Link gilt nicht mehr“.
-              Den neuen Link siehst du nur einmal. Gespeicherte Links lassen sich nicht wieder
-              anzeigen, also speichere den Link zum Bearbeiten zum Beispiel in einem
+              <strong className="font-semibold text-zinc-900 dark:text-white">
+                Links erneuern:
+              </strong>{' '}
+              Im Menü „Gemeinsamer Plan“ erzeugst du einen neuen Link zum Ansehen oder zum
+              Bearbeiten. Der alte gilt dann sofort nicht mehr; wer ihn öffnet, sieht „Dieser Link
+              gilt nicht mehr“. Den neuen Link siehst du nur einmal. Gespeicherte Links lassen sich
+              nicht wieder anzeigen, also speichere den Link zum Bearbeiten zum Beispiel in einem
               Passwortmanager.
             </p>
             <p>
-              <strong className="font-semibold text-zinc-900">Neue Pläne:</strong> Einen eigenen
-              Plan legt nur an, wer das Einladungswort kennt, das wir persönlich weitergeben.
+              <strong className="font-semibold text-zinc-900 dark:text-white">Neue Pläne:</strong>{' '}
+              Einen eigenen Plan legt nur an, wer das Einladungswort kennt, das wir persönlich
+              weitergeben.
             </p>
           </Topic>
 
           <Topic title="Welche Daten werden wo gespeichert?">
             <p>
-              <strong className="font-semibold text-zinc-900">Auf dem Server:</strong> der Plan,
-              also Bundesland, Namen (falls du sie einträgst), Arbeitstage und Urlaubstage der
-              Eltern, alle Zeiträume mit Ort, Notiz und Betreuung, Anpassungen an Ferien und
+              <strong className="font-semibold text-zinc-900 dark:text-white">
+                Auf dem Server:
+              </strong>{' '}
+              der Plan, also Bundesland, Namen (falls du sie einträgst), Arbeitstage und Urlaubstage
+              der Eltern, alle Zeiträume mit Ort, Notiz und Betreuung, Anpassungen an Ferien und
               Feiertagen, andere Haushalte mit ihren Abwesenheiten und die Notizen. Er liegt auf
               unserem Webspace bei all-inkl.com in Deutschland,{' '}
-              <strong className="font-semibold text-zinc-900">unverschlüsselt</strong> in einer
-              Datenbank. Lesen können ihn alle mit einem Link, der Betreiber und der Hoster. Von den
-              Links speichert der Server nur einen Fingerabdruck (SHA-256), nicht den Link selbst.
+              <strong className="font-semibold text-zinc-900 dark:text-white">
+                unverschlüsselt
+              </strong>{' '}
+              in einer Datenbank. Lesen können ihn alle mit einem Link, der Betreiber und der
+              Hoster. Von den Links speichert der Server nur einen Fingerabdruck (SHA-256), nicht
+              den Link selbst.
             </p>
             <p>
-              <strong className="font-semibold text-zinc-900">Außerdem:</strong> Falsche
-              Einladungswörter werden mit einem anonymisierten IP-Fingerabdruck gezählt, höchstens
-              etwa eine Stunde lang. Das Fehlerprotokoll enthält keine Inhalte. Der Webserver beim
-              Hoster schreibt übliche Zugriffsprotokolle nach dessen Regeln.
+              <strong className="font-semibold text-zinc-900 dark:text-white">Außerdem:</strong>{' '}
+              Falsche Einladungswörter werden mit einem anonymisierten IP-Fingerabdruck gezählt,
+              höchstens etwa eine Stunde lang. Das Fehlerprotokoll enthält keine Inhalte. Der
+              Webserver beim Hoster schreibt übliche Zugriffsprotokolle nach dessen Regeln.
             </p>
             <p>
-              <strong className="font-semibold text-zinc-900">In deinem Browser:</strong> zwei
-              Dinge, damit die Seite bequemer ist. Erstens die geladenen Ferien und Feiertage je
-              Bundesland und Jahr, damit sie nicht bei jedem Besuch neu abgefragt werden. Zweitens
-              der Zugangsschlüssel, nachdem du einen Link geöffnet hast; so funktioniert auch die
-              Adresse ohne Schlüssel, etwa vom Startbildschirm. „Auf diesem Gerät abmelden“ entfernt
-              ihn wieder. Alles bleibt auf deinem Gerät und lässt sich über „Websitedaten löschen“
-              im Browser entfernen. Keine Cookies, keine Statistik, keine Werbung.
+              <strong className="font-semibold text-zinc-900 dark:text-white">
+                In deinem Browser:
+              </strong>{' '}
+              zwei Dinge, damit die Seite bequemer ist. Erstens die geladenen Ferien und Feiertage
+              je Bundesland und Jahr, damit sie nicht bei jedem Besuch neu abgefragt werden.
+              Zweitens der Zugangsschlüssel, nachdem du einen Link geöffnet hast; so funktioniert
+              auch die Adresse ohne Schlüssel, etwa vom Startbildschirm. „Auf diesem Gerät abmelden“
+              entfernt ihn wieder. Alles bleibt auf deinem Gerät und lässt sich über „Websitedaten
+              löschen“ im Browser entfernen. Keine Cookies, keine Statistik, keine Werbung.
             </p>
             <p>
               Einen Plan löschen wir auf Anfrage. Alle Einzelheiten stehen im{' '}
@@ -125,19 +141,21 @@ export function InfoFooter() {
 
           <Topic title="Welche externen Dienste werden genutzt?">
             <p>
-              <strong className="font-semibold text-zinc-900">all-inkl.com</strong> liefert diese
-              Seite aus und speichert die Pläne, auf unserem Webspace in Deutschland. Dabei
-              verarbeitet der Anbieter technische Zugriffsdaten wie deine IP-Adresse. Siehe{' '}
+              <strong className="font-semibold text-zinc-900 dark:text-white">all-inkl.com</strong>{' '}
+              liefert diese Seite aus und speichert die Pläne, auf unserem Webspace in Deutschland.
+              Dabei verarbeitet der Anbieter technische Zugriffsdaten wie deine IP-Adresse. Siehe{' '}
               <ExternalLink href="https://all-inkl.com/datenschutzinformationen">
                 Datenschutzinformationen von all-inkl.com
               </ExternalLink>
               .
             </p>
             <p>
-              <strong className="font-semibold text-zinc-900">mehr-schulferien.de</strong> liefert
-              Ferien und Feiertage. Dein Browser fragt dort direkt einmal je Bundesland und Jahr an
-              und merkt sich das Ergebnis. Der Dienst sieht deine IP-Adresse sowie Bundesland und
-              Jahr, nichts aus deinem Plan. Siehe{' '}
+              <strong className="font-semibold text-zinc-900 dark:text-white">
+                mehr-schulferien.de
+              </strong>{' '}
+              liefert Ferien und Feiertage. Dein Browser fragt dort direkt einmal je Bundesland und
+              Jahr an und merkt sich das Ergebnis. Der Dienst sieht deine IP-Adresse sowie
+              Bundesland und Jahr, nichts aus deinem Plan. Siehe{' '}
               <ExternalLink href="https://www.mehr-schulferien.de/developers/api">
                 Beschreibung der Schnittstelle
               </ExternalLink>{' '}
@@ -224,7 +242,10 @@ export function InfoFooter() {
               Das ist nur Information: Andere Haushalte brauchen keine Betreuung, kosten keine
               Urlaubstage und erzeugen keine roten Punkte. Über den Schalter „Andere Haushalte“
               lassen sie sich ausblenden; die Adresse trägt dann{' '}
-              <code className="rounded-sm bg-zinc-100 px-1 py-0.5 text-xs">others=hide</code>.
+              <code className="rounded-sm bg-zinc-100 px-1 py-0.5 text-xs dark:bg-white/10">
+                others=hide
+              </code>
+              .
             </p>
           </Topic>
 
@@ -239,7 +260,7 @@ export function InfoFooter() {
           </Topic>
         </div>
       </div>
-      <p className="text-sm text-zinc-600 print:hidden">
+      <p className="text-sm text-zinc-600 dark:text-zinc-400 print:hidden">
         <PrivacyButton />
       </p>
     </footer>

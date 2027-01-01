@@ -23,7 +23,7 @@ export function StartPollButton(props: StartPollProps) {
   return (
     <>
       <button type="button" className={buttonClass} onClick={() => setOpen(true)}>
-        <ChatBubbleLeftRightIcon className="size-4 text-zinc-500" />
+        <ChatBubbleLeftRightIcon className="size-4 text-zinc-500 dark:text-zinc-400" />
         Abstimmung
       </button>
       <Modal open={open} onClose={() => setOpen(false)} title="Abstimmung starten">
@@ -70,7 +70,7 @@ function StartPollForm({
         })
       }}
     >
-      <p className="text-sm/6 text-zinc-700">
+      <p className="text-sm/6 text-zinc-700 dark:text-zinc-300">
         Du bekommst einen Link, den du verschicken kannst. Er enthält nur die Abstimmung, nicht
         deinen Plan.
       </p>
@@ -102,22 +102,22 @@ function StartPollForm({
         />
       </div>
       <div className="space-y-2">
-        <label className="flex items-center gap-2 text-sm text-zinc-700">
+        <label className="flex items-center gap-2 text-sm text-zinc-700 dark:text-zinc-300">
           <input
             type="checkbox"
             checked={withHolidays}
             onChange={(event) => setWithHolidays(event.target.checked)}
-            className="rounded border-zinc-300 text-sky-700 focus:ring-sky-600"
+            className="rounded border-zinc-300 text-sky-700 focus:ring-sky-600 dark:border-white/15 dark:bg-white/5 dark:checked:border-transparent dark:checked:bg-sky-600 dark:focus:ring-offset-zinc-900"
           />
           Unsere Schulferien {year} eintragen
         </label>
         {ideaCount > 0 && (
-          <label className="flex items-center gap-2 text-sm text-zinc-700">
+          <label className="flex items-center gap-2 text-sm text-zinc-700 dark:text-zinc-300">
             <input
               type="checkbox"
               checked={withIdeas}
               onChange={(event) => setWithIdeas(event.target.checked)}
-              className="rounded border-zinc-300 text-sky-700 focus:ring-sky-600"
+              className="rounded border-zinc-300 text-sky-700 focus:ring-sky-600 dark:border-white/15 dark:bg-white/5 dark:checked:border-transparent dark:checked:bg-sky-600 dark:focus:ring-offset-zinc-900"
             />
             Unsere Ideen {year} als Chancen eintragen
           </label>

@@ -51,7 +51,7 @@ export function PollPage() {
         <HowItWorks />
         <CopyLink status={status} onStatus={setStatus} />
         {poll.sections.length === 0 ? (
-          <p className="rounded-lg bg-white p-4 text-sm text-zinc-600 shadow-xs ring-1 ring-zinc-200">
+          <p className="rounded-lg bg-white p-4 text-sm text-zinc-600 shadow-xs ring-1 ring-zinc-200 dark:bg-zinc-900 dark:text-zinc-400 dark:ring-white/10">
             Noch keine Familie eingetragen.
           </p>
         ) : (

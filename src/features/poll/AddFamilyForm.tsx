@@ -89,7 +89,10 @@ export function AddFamilyForm({ poll, defaultYear, updatePoll }: AddFamilyFormPr
           />
         </div>
         <div className="min-w-44 flex-1">
-          <label htmlFor={`${id}-state`} className="block text-xs font-medium text-zinc-600">
+          <label
+            htmlFor={`${id}-state`}
+            className="block text-xs font-medium text-zinc-600 dark:text-zinc-400"
+          >
             Bundesland
           </label>
           <select
@@ -111,27 +114,27 @@ export function AddFamilyForm({ poll, defaultYear, updatePoll }: AddFamilyFormPr
         </button>
       </div>
       {problem && (
-        <p role="alert" className="text-xs text-red-800">
+        <p role="alert" className="text-xs text-red-800 dark:text-red-300">
           {problem}
         </p>
       )}
       {mutation.isPending && (
-        <p role="status" className="text-sm text-zinc-600">
+        <p role="status" className="text-sm text-zinc-600 dark:text-zinc-400">
           Ferien werden geladen …
         </p>
       )}
       {mutation.isError && (
-        <p role="alert" className="text-sm text-red-800">
+        <p role="alert" className="text-sm text-red-800 dark:text-red-300">
           Ferien konnten nicht geladen werden. Du kannst sie in der Familie unten noch einmal laden.
         </p>
       )}
       {clipped && (
-        <p role="status" className="text-sm text-amber-900">
+        <p role="status" className="text-sm text-amber-900 dark:text-amber-200">
           Höchstens {MAX_RANGES_PER_SECTION} Zeiträume je Familie – ein Teil wurde nicht übernommen.
         </p>
       )}
       {mutation.isSuccess && mutation.data.length === 0 && (
-        <p role="status" className="text-sm text-amber-900">
+        <p role="status" className="text-sm text-amber-900 dark:text-amber-200">
           Für {mutation.variables.year} sind in {federalStateByCode(mutation.variables.code).name}{' '}
           noch keine Ferien veröffentlicht.
         </p>

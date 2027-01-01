@@ -49,14 +49,14 @@ export function RangeRow({ range, onChange, onRemove }: RangeRowProps) {
         <button
           type="button"
           aria-label={`${range.name} entfernen`}
-          className="col-start-2 justify-self-end rounded-md p-2 text-zinc-500 hover:bg-red-50 hover:text-red-800 focus-visible:outline-2 focus-visible:outline-sky-600 sm:col-start-auto"
+          className="col-start-2 justify-self-end rounded-md p-2 text-zinc-500 hover:bg-red-50 hover:text-red-800 focus-visible:outline-2 focus-visible:outline-sky-600 sm:col-start-auto dark:text-zinc-400 dark:hover:bg-red-400/10 dark:hover:text-red-300"
           onClick={onRemove}
         >
           <TrashIcon className="size-4" />
         </button>
       </div>
       {problem && (
-        <p role="alert" className="text-xs text-red-800">
+        <p role="alert" className="text-xs text-red-800 dark:text-red-300">
           {problem} Die Änderung ist noch nicht im Link.
         </p>
       )}

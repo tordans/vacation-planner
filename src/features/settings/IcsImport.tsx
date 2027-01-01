@@ -64,7 +64,7 @@ export function IcsImport({ year, calendar, customDays, onImport }: IcsImportPro
   if (loaded) {
     const checked = loaded.candidates.filter((candidate) => candidate.isChecked)
     return (
-      <div className="space-y-3 rounded-lg bg-zinc-50 p-3 ring-1 ring-zinc-200">
+      <div className="space-y-3 rounded-lg bg-zinc-50 p-3 ring-1 ring-zinc-200 dark:bg-white/5 dark:ring-white/10">
         <p className="text-sm">
           <span className="font-medium">{loaded.fileName}</span>: {loaded.candidates.length}{' '}
           {loaded.candidates.length === 1 ? 'Termin' : 'Termine'} für {year}. Wähle aus, welche als
@@ -78,7 +78,7 @@ export function IcsImport({ year, calendar, customDays, onImport }: IcsImportPro
               <label className="flex items-start gap-2 text-sm">
                 <input
                   type="checkbox"
-                  className="mt-0.5 rounded-sm border-zinc-300 text-sky-600 focus:ring-sky-600"
+                  className="mt-0.5 rounded-sm border-zinc-300 text-sky-600 focus:ring-sky-600 dark:border-white/15 dark:bg-white/5 dark:checked:border-transparent dark:checked:bg-sky-600 dark:focus:ring-offset-zinc-900"
                   checked={candidate.isChecked}
                   disabled={candidate.status === 'added'}
                   onChange={(event) =>
@@ -90,13 +90,15 @@ export function IcsImport({ year, calendar, customDays, onImport }: IcsImportPro
                     })
                   }
                 />
-                <span className={cn(candidate.status === 'added' && 'text-zinc-400')}>
+                <span
+                  className={cn(candidate.status === 'added' && 'text-zinc-400 dark:text-zinc-500')}
+                >
                   <span className="tabular-nums">
                     {formatDayRange(candidate.event.start, candidate.event.end)}
                   </span>{' '}
                   {candidate.event.name}
                   {STATUS_HINT[candidate.status] && (
-                    <span className="block text-xs text-zinc-500">
+                    <span className="block text-xs text-zinc-500 dark:text-zinc-400">
                       {STATUS_HINT[candidate.status]}
                     </span>
                   )}
@@ -108,7 +110,7 @@ export function IcsImport({ year, calendar, customDays, onImport }: IcsImportPro
         <div className="flex flex-wrap justify-end gap-2">
           <button
             type="button"
-            className="rounded-md px-3 py-1.5 text-sm font-semibold text-zinc-700 ring-1 ring-zinc-300 ring-inset hover:bg-white"
+            className="rounded-md px-3 py-1.5 text-sm font-semibold text-zinc-700 ring-1 ring-zinc-300 ring-inset hover:bg-white dark:text-zinc-300 dark:ring-white/15 dark:hover:bg-white/10"
             onClick={() => setLoaded(null)}
           >
             Abbrechen
@@ -116,7 +118,7 @@ export function IcsImport({ year, calendar, customDays, onImport }: IcsImportPro
           <button
             type="button"
             disabled={checked.length === 0}
-            className="rounded-md bg-zinc-900 px-3 py-1.5 text-sm font-semibold text-white hover:bg-zinc-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-600 disabled:opacity-40"
+            className="rounded-md bg-zinc-900 px-3 py-1.5 text-sm font-semibold text-white hover:bg-zinc-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-600 disabled:opacity-40 dark:bg-zinc-600 dark:hover:bg-zinc-500"
             onClick={() => {
               onImport(checked.map((candidate) => candidate.event))
               setLoaded(null)
@@ -133,8 +135,9 @@ export function IcsImport({ year, calendar, customDays, onImport }: IcsImportPro
     <div>
       <label
         className={cn(
-          'flex cursor-pointer items-center justify-center gap-2 rounded-lg border-2 border-dashed border-zinc-300 p-3 text-sm text-zinc-600 hover:border-zinc-400 hover:text-zinc-900 has-focus-visible:outline-2 has-focus-visible:outline-sky-600',
-          isDragging && 'border-sky-600 bg-sky-50 text-sky-900',
+          'flex cursor-pointer items-center justify-center gap-2 rounded-lg border-2 border-dashed border-zinc-300 dark:border-white/15 p-3 text-sm text-zinc-600 dark:text-zinc-400 hover:border-zinc-400 dark:hover:border-white/30 hover:text-zinc-900 dark:hover:text-white has-focus-visible:outline-2 has-focus-visible:outline-sky-600',
+          isDragging &&
+            'border-sky-600 dark:border-sky-500 bg-sky-50 dark:bg-sky-400/10 text-sky-900 dark:text-sky-200',
         )}
         onDragOver={(event) => {
           event.preventDefault()
@@ -159,7 +162,7 @@ export function IcsImport({ year, calendar, customDays, onImport }: IcsImportPro
           }}
         />
       </label>
-      {error && <p className="mt-1 text-xs text-amber-800">{error}</p>}
+      {error && <p className="mt-1 text-xs text-amber-800 dark:text-amber-300">{error}</p>}
     </div>
   )
 }

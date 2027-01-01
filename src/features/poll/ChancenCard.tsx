@@ -12,10 +12,10 @@ type ChancenCardProps = {
 export function ChancenCard({ poll, updatePoll }: ChancenCardProps) {
   const chancen = chancenOf(poll) ?? { name: CHANCEN_SECTION, ranges: [] }
   return (
-    <section className="space-y-4 rounded-lg bg-emerald-50 p-4 ring-1 ring-emerald-200">
+    <section className="space-y-4 rounded-lg bg-emerald-50 p-4 ring-1 ring-emerald-200 dark:bg-emerald-400/10 dark:ring-emerald-400/20">
       <div className="space-y-1">
-        <h3 className="text-base font-semibold text-emerald-950">Chancen</h3>
-        <p className="text-sm/6 text-emerald-950">
+        <h3 className="text-base font-semibold text-emerald-950 dark:text-emerald-200">Chancen</h3>
+        <p className="text-sm/6 text-emerald-950 dark:text-emerald-200">
           Zeiträume, in denen es für alle passen könnte. Sie sind in der Übersicht grün hinterlegt.
         </p>
       </div>

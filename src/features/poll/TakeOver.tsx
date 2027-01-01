@@ -23,7 +23,7 @@ export function TakeOver({ planKey, poll }: { planKey: string; poll: Poll }) {
 
 function Done() {
   return (
-    <span role="status" className="text-sm font-medium text-green-800">
+    <span role="status" className="text-sm font-medium text-green-800 dark:text-green-400">
       Übernommen
     </span>
   )
@@ -31,7 +31,7 @@ function Done() {
 
 function Saving() {
   return (
-    <span role="status" className="text-sm text-zinc-600">
+    <span role="status" className="text-sm text-zinc-600 dark:text-zinc-400">
       Wird gespeichert …
     </span>
   )
@@ -43,10 +43,10 @@ function TakeOverSection({ poll }: { poll: Poll }) {
 
   let body
   if (server.load === 'loading') {
-    body = <p className="text-sm text-zinc-600">Plan wird geladen …</p>
+    body = <p className="text-sm text-zinc-600 dark:text-zinc-400">Plan wird geladen …</p>
   } else if (server.load === 'error') {
     body = (
-      <p className="flex flex-wrap items-center gap-3 text-sm text-red-800">
+      <p className="flex flex-wrap items-center gap-3 text-sm text-red-800 dark:text-red-300">
         Der Plan konnte nicht geladen werden.
         <button type="button" className="font-semibold underline" onClick={server.reload}>
           Erneut versuchen
@@ -55,15 +55,17 @@ function TakeOverSection({ poll }: { poll: Poll }) {
     )
   } else if (readOnly || role !== 'edit') {
     body = (
-      <p className="text-sm text-zinc-700">Zum Übernehmen brauchst du den Link zum Bearbeiten.</p>
+      <p className="text-sm text-zinc-700 dark:text-zinc-300">
+        Zum Übernehmen brauchst du den Link zum Bearbeiten.
+      </p>
     )
   } else {
     const items = takeoverItems(plan, poll)
     body =
       items.length === 0 ? (
-        <p className="text-sm text-zinc-700">Es gibt nichts zu übernehmen.</p>
+        <p className="text-sm text-zinc-700 dark:text-zinc-300">Es gibt nichts zu übernehmen.</p>
       ) : (
-        <ul className="divide-y divide-zinc-200">
+        <ul className="divide-y divide-zinc-200 dark:divide-white/10">
           {items.map((item) => (
             <li
               key={itemKey(item)}
@@ -99,11 +101,11 @@ function TakeOverSection({ poll }: { poll: Poll }) {
   }
 
   return (
-    <section className="space-y-3 rounded-lg bg-white p-4 shadow-xs ring-1 ring-zinc-200">
+    <section className="space-y-3 rounded-lg bg-white p-4 shadow-xs ring-1 ring-zinc-200 dark:bg-zinc-900 dark:ring-white/10">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <h2 className="text-base font-semibold">In deinen Plan übernehmen</h2>
         {!readOnly && server.load === 'ready' && (
-          <p className="text-sm text-zinc-600">
+          <p className="text-sm text-zinc-600 dark:text-zinc-400">
             <SaveStatus />
           </p>
         )}
@@ -121,7 +123,7 @@ function itemKey(item: TakeoverItem) {
 function ItemText({ item }: { item: TakeoverItem }) {
   if (item.kind === 'no-federal-state') {
     return (
-      <p className="text-sm text-zinc-700">
+      <p className="text-sm text-zinc-700 dark:text-zinc-300">
         {item.name}: ohne Bundesland – bitte von Hand übernehmen.
       </p>
     )
@@ -130,15 +132,21 @@ function ItemText({ item }: { item: TakeoverItem }) {
     return (
       <p className="text-sm">
         <span className="font-medium">{item.name}</span>{' '}
-        <span className="text-zinc-600">({federalStateByCode(item.federalState).name})</span>
+        <span className="text-zinc-600 dark:text-zinc-400">
+          ({federalStateByCode(item.federalState).name})
+        </span>
       </p>
     )
   }
   return (
     <p className="text-sm">
       <span className="font-medium">{item.range.name}</span>{' '}
-      <DateRangeDisplay start={item.range.start} end={item.range.end} className="text-zinc-600" />{' '}
-      <span className="text-zinc-600">(Chance)</span>
+      <DateRangeDisplay
+        start={item.range.start}
+        end={item.range.end}
+        className="text-zinc-600 dark:text-zinc-400"
+      />{' '}
+      <span className="text-zinc-600 dark:text-zinc-400">(Chance)</span>
     </p>
   )
 }

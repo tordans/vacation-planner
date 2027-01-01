@@ -100,14 +100,14 @@ export function MonthBlock({
   )
 
   return (
-    <section className="group/month break-inside-avoid rounded-lg bg-white p-3 shadow-xs ring-1 ring-zinc-200">
+    <section className="group/month break-inside-avoid rounded-lg bg-white p-3 shadow-xs ring-1 ring-zinc-200 dark:bg-zinc-900 dark:ring-white/10">
       <div
         className={cn('flex flex-wrap items-baseline gap-x-2 gap-y-1', last < today && PAST_CLASS)}
       >
         <h3>
           <button
             type="button"
-            className="rounded-sm text-sm font-semibold hover:text-sky-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-600"
+            className="rounded-sm text-sm font-semibold hover:text-sky-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-600 dark:hover:text-sky-400"
             onClick={() => onOpenMonth(addDays(first, -3), addDays(last, 3))}
           >
             {MONTH_NAMES[month]}
@@ -117,7 +117,7 @@ export function MonthBlock({
           <button
             key={`${period.start}-${period.name}`}
             type="button"
-            className="rounded-full bg-amber-100 px-2 py-0.5 text-xs font-medium text-amber-950 hover:bg-amber-200 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-sky-600 print:bg-transparent print:px-0"
+            className="rounded-full bg-amber-100 px-2 py-0.5 text-xs font-medium text-amber-950 hover:bg-amber-200 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-sky-600 dark:bg-amber-400/20 dark:text-amber-200 dark:hover:bg-amber-400/30 print:bg-transparent print:px-0"
             onClick={() => {
               const range = paddedRange(period)
               onOpenMonth(range.start, range.end)
@@ -128,9 +128,9 @@ export function MonthBlock({
         ))}
       </div>
       <div className="mt-2 grid grid-cols-[1.5rem_repeat(7,minmax(0,1fr))] gap-px text-center text-xs">
-        <span className="text-[0.625rem] text-zinc-400">KW</span>
+        <span className="text-[0.625rem] text-zinc-400 dark:text-zinc-500">KW</span>
         {WEEKDAY_LABELS.map((label) => (
-          <span key={label} className="pb-1 font-medium text-zinc-500">
+          <span key={label} className="pb-1 font-medium text-zinc-500 dark:text-zinc-400">
             {label}
           </span>
         ))}
@@ -139,7 +139,7 @@ export function MonthBlock({
           return [
             <span
               key={`kw-${weekDay}`}
-              className="self-center text-[0.625rem] text-zinc-400 tabular-nums"
+              className="self-center text-[0.625rem] text-zinc-400 tabular-nums dark:text-zinc-500"
             >
               {isoWeek(weekDay)}
             </span>,
@@ -260,10 +260,14 @@ function DayCell({
         aria-label={formatDayFull(day)}
         className={cn(
           'relative flex h-9 w-full items-center justify-center rounded-sm tabular-nums outline-none hover:ring-2 hover:ring-sky-600 hover:ring-inset focus-visible:ring-2 focus-visible:ring-sky-600 focus-visible:ring-inset',
-          isWeekend ? 'bg-zinc-100 text-zinc-400' : 'bg-white',
-          info?.schoolHoliday && 'bg-amber-100 text-amber-950',
-          info?.schoolHoliday && isWeekend && 'text-amber-900/50',
-          info?.publicHoliday && 'bg-rose-200 font-semibold text-rose-950',
+          isWeekend
+            ? 'bg-zinc-100 dark:bg-white/5 text-zinc-400 dark:text-zinc-500'
+            : 'bg-white dark:bg-zinc-900',
+          info?.schoolHoliday &&
+            'bg-amber-100 dark:bg-amber-400/20 text-amber-950 dark:text-amber-200',
+          info?.schoolHoliday && isWeekend && 'text-amber-900/50 dark:text-amber-200/50',
+          info?.publicHoliday &&
+            'bg-rose-200 dark:bg-rose-400/35 font-semibold text-rose-950 dark:text-rose-100',
           info?.bridgeDay && 'outline-2 -outline-offset-2 outline-orange-500 outline-dashed',
           isToday && 'font-bold underline decoration-2 underline-offset-2',
           isPast && PAST_CLASS,
@@ -288,7 +292,9 @@ function DayCell({
                 className={cn(
                   'absolute inset-x-3 rounded-full',
                   HOUSEHOLD_LINE_TOP[index],
-                  absence ? 'h-1 bg-zinc-700' : 'h-0.5 bg-zinc-400',
+                  absence
+                    ? 'h-1 bg-zinc-700 dark:bg-zinc-300'
+                    : 'h-0.5 bg-zinc-400 dark:bg-zinc-500',
                 )}
               />
             ) : null,
@@ -299,7 +305,9 @@ function DayCell({
             aria-hidden
             className={cn(
               'absolute inset-x-1 bottom-0.5 border-b-2 border-dashed',
-              ideas[0].kind === 'away' ? 'border-sky-600' : 'border-emerald-600',
+              ideas[0].kind === 'away'
+                ? 'border-sky-600 dark:border-sky-500'
+                : 'border-emerald-600 dark:border-emerald-500',
             )}
           />
         )}

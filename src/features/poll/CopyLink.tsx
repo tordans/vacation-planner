@@ -31,12 +31,12 @@ export function CopyLink({ status, onStatus }: CopyLinkProps) {
         {status === 'copied' ? 'Kopiert' : 'Link kopieren'}
       </button>
       {status === 'changed' && (
-        <p role="status" className="text-sm font-medium text-amber-900">
+        <p role="status" className="text-sm font-medium text-amber-900 dark:text-amber-200">
           Link geändert – schick den neuen Link zurück.
         </p>
       )}
       {status === 'failed' && (
-        <p role="status" className="text-sm text-red-800">
+        <p role="status" className="text-sm text-red-800 dark:text-red-300">
           Kopieren hat nicht geklappt. Kopiere die Adresse aus der Adresszeile.
         </p>
       )}

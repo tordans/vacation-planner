@@ -150,23 +150,24 @@ type DetailGanttProps = {
   readOnly: boolean
 }
 
-const rowClass = 'relative h-11 border-t border-zinc-200'
-const labelClass = 'flex h-11 items-center border-t border-zinc-200 px-3 text-xs font-medium'
-const ideaRowClass = 'relative h-9 border-t border-dashed border-zinc-200'
+const rowClass = 'relative h-11 border-t border-zinc-200 dark:border-white/10'
+const labelClass =
+  'flex h-11 items-center border-t border-zinc-200 dark:border-white/10 px-3 text-xs font-medium'
+const ideaRowClass = 'relative h-9 border-t border-dashed border-zinc-200 dark:border-white/10'
 const ideaLabelClass =
-  'flex h-9 items-center border-t border-dashed border-zinc-200 px-3 text-xs font-medium'
+  'flex h-9 items-center border-t border-dashed border-zinc-200 dark:border-white/10 px-3 text-xs font-medium'
 /** Carers who need no leave; each gets its own row under the parents. */
 const OTHER_CARERS = CARERS.filter((carer) => !isParentRole(carer))
 
 const DISCARDED_IDEA_STYLE =
-  'bg-zinc-100 text-zinc-400 shadow-none outline-1 -outline-offset-1 outline-zinc-300 outline-dashed'
+  'bg-zinc-100 dark:bg-zinc-800 text-zinc-400 dark:text-zinc-500 shadow-none outline-1 -outline-offset-1 outline-zinc-300 dark:outline-zinc-600 outline-dashed'
 
 const IDEA_STYLES: Record<FamilyEntry['kind'], string> = {
-  away: 'bg-sky-50 text-sky-900 shadow-none outline-2 -outline-offset-2 outline-sky-600 outline-dashed',
-  home: 'bg-emerald-50 text-emerald-900 shadow-none outline-2 -outline-offset-2 outline-emerald-600 outline-dashed',
+  away: 'bg-sky-50 dark:bg-sky-950 text-sky-900 dark:text-sky-200 shadow-none outline-2 -outline-offset-2 outline-sky-600 dark:outline-sky-500 outline-dashed',
+  home: 'bg-emerald-50 dark:bg-emerald-950 text-emerald-900 dark:text-emerald-200 shadow-none outline-2 -outline-offset-2 outline-emerald-600 dark:outline-emerald-500 outline-dashed',
 }
 const toolButtonClass =
-  'inline-flex h-8 items-center gap-1 rounded-md bg-white px-2.5 text-xs font-medium ring-1 ring-zinc-300 ring-inset hover:bg-zinc-50 focus-visible:outline-2 focus-visible:outline-sky-600 disabled:opacity-40'
+  'inline-flex h-8 items-center gap-1 rounded-md bg-white dark:bg-zinc-900 px-2.5 text-xs font-medium ring-1 ring-zinc-300 dark:ring-white/15 ring-inset hover:bg-zinc-50 dark:hover:bg-white/5 focus-visible:outline-2 focus-visible:outline-sky-600 disabled:opacity-40'
 
 function plural(count: number, one: string, many: string) {
   return `${count} ${count === 1 ? one : many}`
@@ -366,7 +367,7 @@ export function DetailGantt({
     const length = daysBetween(drag.preview.start, drag.preview.end) + 1
     return (
       <div
-        className="pointer-events-none absolute inset-y-1.5 z-20 flex items-center overflow-hidden rounded-md bg-zinc-900/15 px-2 text-xs font-medium whitespace-nowrap text-zinc-900 ring-2 ring-zinc-900 ring-inset"
+        className="pointer-events-none absolute inset-y-1.5 z-20 flex items-center overflow-hidden rounded-md bg-zinc-900/15 px-2 text-xs font-medium whitespace-nowrap text-zinc-900 ring-2 ring-zinc-900 ring-inset dark:bg-white/15 dark:text-white dark:ring-white"
         style={{ left: box.left, width: box.width }}
       >
         {plural(length, 'Tag', 'Tage')}
@@ -468,18 +469,18 @@ export function DetailGantt({
         </div>
       </div>
 
-      <div className="grid grid-cols-[8.5rem_minmax(0,1fr)] overflow-hidden rounded-lg bg-white shadow-xs ring-1 ring-zinc-200">
-        <div className="border-r border-zinc-200 bg-zinc-50">
+      <div className="grid grid-cols-[8.5rem_minmax(0,1fr)] overflow-hidden rounded-lg bg-white shadow-xs ring-1 ring-zinc-200 dark:bg-zinc-900 dark:ring-white/10">
+        <div className="border-r border-zinc-200 bg-zinc-50 dark:border-white/10 dark:bg-white/5">
           <div className="h-13" />
-          <div className={cn(labelClass, 'text-zinc-600')}>Ferien</div>
-          <div className={cn(labelClass, 'text-zinc-600')}>Feiertage</div>
+          <div className={cn(labelClass, 'text-zinc-600 dark:text-zinc-400')}>Ferien</div>
+          <div className={cn(labelClass, 'text-zinc-600 dark:text-zinc-400')}>Feiertage</div>
           <div className={labelClass}>Wo sind wir</div>
           {lanes.map((_, index) => (
-            <div key={index} className={cn(ideaLabelClass, 'text-zinc-500')}>
+            <div key={index} className={cn(ideaLabelClass, 'text-zinc-500 dark:text-zinc-400')}>
               {index === 0 && 'Ideen'}
             </div>
           ))}
-          <div className={cn(ideaLabelClass, 'text-zinc-400')}>+ Idee</div>
+          <div className={cn(ideaLabelClass, 'text-zinc-400 dark:text-zinc-500')}>+ Idee</div>
           {PARENT_ROLES.map((role) => (
             <div key={role} className={cn(labelClass, 'gap-2')}>
               <span className={cn('size-2 shrink-0 rounded-full', CARER_STYLES[role].dot)} />
@@ -494,14 +495,14 @@ export function DetailGantt({
           ))}
           {showOthers && plan.households.length > 0 && (
             <>
-              <div className="flex h-7 items-center border-t border-zinc-200 px-3 text-[0.625rem] font-semibold tracking-wide text-zinc-500 uppercase">
+              <div className="flex h-7 items-center border-t border-zinc-200 px-3 text-[0.625rem] font-semibold tracking-wide text-zinc-500 uppercase dark:border-white/10 dark:text-zinc-400">
                 Andere Haushalte
               </div>
               {plan.households.map((household) => (
                 <HouseholdLabel key={household.id} readOnly={readOnly} onEdit={onEditHouseholds}>
                   <span className="w-full truncate">{household.name || 'Haushalt'}</span>
                   {household.federalState && (
-                    <span className="text-[0.625rem] font-normal text-zinc-500">
+                    <span className="text-[0.625rem] font-normal text-zinc-500 dark:text-zinc-400">
                       Ferien {federalStateByCode(household.federalState).name}
                     </span>
                   )}
@@ -525,10 +526,10 @@ export function DetailGantt({
                 <div
                   key={day}
                   className={cn(
-                    'h-full shrink-0 border-l border-zinc-100',
-                    isoWeekday(day) > 5 && 'bg-zinc-100',
-                    isoWeekday(day) === 1 && 'border-zinc-300',
-                    calendar.days.get(day)?.publicHoliday && 'bg-rose-100/70',
+                    'h-full shrink-0 border-l border-zinc-100 dark:border-white/5',
+                    isoWeekday(day) > 5 && 'bg-zinc-100 dark:bg-white/5',
+                    isoWeekday(day) === 1 && 'border-zinc-300 dark:border-white/15',
+                    calendar.days.get(day)?.publicHoliday && 'bg-rose-100/70 dark:bg-rose-400/15',
                   )}
                   style={{ width: dayWidth }}
                 />
@@ -547,14 +548,14 @@ export function DetailGantt({
               {months.map((month) => (
                 <div
                   key={month.key}
-                  className="shrink-0 overflow-hidden border-l border-zinc-300 px-1.5 leading-6 whitespace-nowrap"
+                  className="shrink-0 overflow-hidden border-l border-zinc-300 px-1.5 leading-6 whitespace-nowrap dark:border-white/15"
                   style={{ width: month.days * dayWidth }}
                 >
                   {month.label}
                 </div>
               ))}
             </div>
-            <div className="relative flex h-7 text-center text-[0.625rem] leading-3 text-zinc-500">
+            <div className="relative flex h-7 text-center text-[0.625rem] leading-3 text-zinc-500 dark:text-zinc-400">
               {days.map((day) => {
                 const info = calendar.days.get(day)
                 const weekday = isoWeekday(day)
@@ -564,8 +565,8 @@ export function DetailGantt({
                     key={day}
                     className={cn(
                       'shrink-0 overflow-visible pt-0.5 tabular-nums',
-                      info?.publicHoliday && 'font-semibold text-rose-700',
-                      day === todayDay && 'font-bold text-red-600',
+                      info?.publicHoliday && 'font-semibold text-rose-700 dark:text-rose-400',
+                      day === todayDay && 'font-bold text-red-600 dark:text-red-400',
                     )}
                     style={{ width: dayWidth }}
                   >
@@ -590,7 +591,7 @@ export function DetailGantt({
                 return (
                   <div
                     key={`${period.start}-${period.name}`}
-                    className="absolute inset-y-1.5 rounded-md bg-amber-200 text-xs font-medium text-amber-950"
+                    className="absolute inset-y-1.5 rounded-md bg-amber-200 text-xs font-medium text-amber-950 dark:bg-[color-mix(in_oklab,var(--color-amber-400)_30%,var(--color-zinc-900))] dark:text-amber-200"
                     style={{ left: box.left, width: box.width }}
                   >
                     <Tooltip
@@ -612,7 +613,7 @@ export function DetailGantt({
                 return (
                   <div
                     key={period.start}
-                    className="absolute inset-y-1.5 rounded-md bg-rose-300 text-xs font-semibold text-rose-950"
+                    className="absolute inset-y-1.5 rounded-md bg-rose-300 text-xs font-semibold text-rose-950 dark:bg-rose-900 dark:text-rose-100"
                     style={{ left: box.left, width: box.width }}
                   >
                     <Tooltip
@@ -630,7 +631,7 @@ export function DetailGantt({
                 return (
                   <div
                     key={day}
-                    className="absolute inset-y-1.5 rounded-md text-xs font-semibold text-orange-800 outline-2 -outline-offset-2 outline-orange-500 outline-dashed"
+                    className="absolute inset-y-1.5 rounded-md text-xs font-semibold text-orange-800 outline-2 -outline-offset-2 outline-orange-500 outline-dashed dark:text-orange-300"
                     style={{ left: box.left, width: box.width }}
                   >
                     <Tooltip
@@ -646,7 +647,7 @@ export function DetailGantt({
 
             {/* Where: family entries */}
             <div
-              className={cn(rowClass, 'bg-sky-50/40', createCursor)}
+              className={cn(rowClass, 'bg-sky-50/40 dark:bg-sky-400/5', createCursor)}
               onPointerDown={(event) => startCreate('family', event)}
               onClick={(event) => handleRowClick('family', event)}
             >
@@ -739,7 +740,7 @@ export function DetailGantt({
               onClick={(event) => handleRowClick('idea', event)}
             >
               {lanes.length === 0 && !readOnly && (
-                <span className="pointer-events-none sticky left-2 inline-block pt-2.5 pl-2 text-xs text-zinc-400">
+                <span className="pointer-events-none sticky left-2 inline-block pt-2.5 pl-2 text-xs text-zinc-400 dark:text-zinc-500">
                   Idee aufziehen, z. B. „Bei Oma & Opa“ – Ideen dürfen sich überschneiden
                 </span>
               )}
@@ -833,7 +834,7 @@ export function DetailGantt({
             {/* Other households: information only, never needs care or leave */}
             {showOthers && plan.households.length > 0 && (
               <>
-                <div className="relative h-7 border-t border-zinc-200 bg-zinc-50/80" />
+                <div className="relative h-7 border-t border-zinc-200 bg-zinc-50/80 dark:border-white/10 dark:bg-white/5" />
                 {plan.households.map((household) => (
                   <div
                     key={household.id}
@@ -850,7 +851,7 @@ export function DetailGantt({
                       return (
                         <div
                           key={`${period.start}-${period.name}`}
-                          className="pointer-events-none absolute inset-y-0 flex items-start overflow-hidden border-x border-amber-300/70 bg-amber-100/60 px-1.5 pt-0.5 text-[0.625rem] font-medium whitespace-nowrap text-amber-900/80"
+                          className="pointer-events-none absolute inset-y-0 flex items-start overflow-hidden border-x border-amber-300/70 bg-amber-100/60 px-1.5 pt-0.5 text-[0.625rem] font-medium whitespace-nowrap text-amber-900/80 dark:border-amber-400/30 dark:bg-amber-400/10 dark:text-amber-200/80"
                           style={{ left: box.left, width: box.width }}
                         >
                           {period.name}
@@ -893,7 +894,7 @@ export function DetailGantt({
         </div>
       </div>
 
-      <div className="flex flex-wrap items-center gap-x-6 gap-y-1 text-xs text-zinc-600">
+      <div className="flex flex-wrap items-center gap-x-6 gap-y-1 text-xs text-zinc-600 dark:text-zinc-400">
         {PARENT_ROLES.map((role) => {
           const account = leaveAccount(plan, role, year, calendar)
           return (
@@ -903,7 +904,9 @@ export function DetailGantt({
               <strong
                 className={cn(
                   'font-semibold tabular-nums',
-                  account.remaining < 0 ? 'text-red-600' : 'text-zinc-900',
+                  account.remaining < 0
+                    ? 'text-red-600 dark:text-red-400'
+                    : 'text-zinc-900 dark:text-white',
                 )}
               >
                 {account.remaining} von {account.budget}
@@ -913,7 +916,7 @@ export function DetailGantt({
           )
         })}
         <span className="flex items-center gap-1.5">
-          <span className="size-3 rounded-sm bg-hatch ring-1 ring-zinc-300" />
+          <span className="size-3 rounded-sm bg-hatch ring-1 ring-zinc-300 dark:ring-white/15" />
           kostet keinen Urlaubstag
         </span>
       </div>
@@ -983,10 +986,10 @@ function CarerSlot({
           aria-pressed={isActive}
           aria-label={`${name} betreut`}
           className={cn(
-            'size-full cursor-pointer overflow-hidden rounded-md px-2 text-left text-xs font-medium whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-zinc-900',
+            'size-full cursor-pointer overflow-hidden rounded-md px-2 text-left text-xs font-medium whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-zinc-900 dark:focus-visible:outline-white',
             isActive
               ? cn(activeClass, 'text-white shadow-sm')
-              : 'text-transparent outline-1 -outline-offset-1 outline-zinc-300 outline-dashed hover:bg-zinc-100 hover:text-zinc-500',
+              : 'text-transparent outline-1 -outline-offset-1 outline-zinc-300 dark:outline-zinc-600 outline-dashed hover:bg-zinc-100 dark:hover:bg-white/10 hover:text-zinc-500 dark:hover:text-zinc-300',
           )}
           onPointerDown={(event: PointerEvent<HTMLButtonElement>) => event.stopPropagation()}
           onClick={(event: MouseEvent<HTMLButtonElement>) => {
@@ -1011,8 +1014,8 @@ type HouseholdLabelProps = {
 function HouseholdLabel({ readOnly, onEdit, children }: HouseholdLabelProps) {
   const className = cn(
     labelClass,
-    'w-full flex-col items-start justify-center gap-0 text-left leading-tight text-zinc-600',
-    !readOnly && 'hover:bg-zinc-100',
+    'w-full flex-col items-start justify-center gap-0 text-left leading-tight text-zinc-600 dark:text-zinc-400',
+    !readOnly && 'hover:bg-zinc-100 dark:hover:bg-white/10',
   )
   if (readOnly) return <div className={className}>{children}</div>
   return (
